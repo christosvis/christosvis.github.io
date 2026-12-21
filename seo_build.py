@@ -570,8 +570,31 @@ def clean_url(page_rel: str, target: str) -> str | None:
     return url_for(rel)[len(BASE):]
 
 
+# Links to old WordPress URLs that _redirects sends elsewhere (e.g.
+# https://visvardis.com/how-to-create-your-own-attribution-model/) are a redirect
+# hop too, so point them straight at the destination.
+OWN_HREF = re.compile(r'(\shref=")(?:https?://(?:www\.)?visvardis\.com)?(/[^"#?]*)(#[^"]*)?"')
+
+
+def redirect_map() -> dict[str, str]:
+    out = {}
+    for line in (ROOT / "_redirects").read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) >= 2 and not line.startswith("#") and ":" not in parts[0] and "*" not in parts[0]:
+            out[parts[0]] = parts[1]
+    return out
+
+
 def clean_links() -> int:
     changed = 0
+    redirects = redirect_map()
+
+    def follow(m: re.Match) -> str:
+        dest = redirects.get(m.group(2))
+        if dest is None:
+            return m.group(0)
+        return f'{m.group(1)}{dest}{m.group(3) or ""}"'
+
     for path in sorted(ROOT.rglob("*.html")):
         if ".git" in path.parts:
             continue
@@ -584,11 +607,18 @@ def clean_links() -> int:
                 return m.group(0)
             return f'{m.group(1)}{new}{m.group(3) or ""}"'
 
-        out = HREF.sub(repl, s)
+        out = OWN_HREF.sub(follow, HREF.sub(repl, s))
         if out != s:
             path.write_text(out, encoding="utf-8")
             changed += 1
     return changed
+
+
+def noindex(path: Path) -> None:
+    s = path.read_text(encoding="utf-8")
+    if 'name="robots"' not in s:
+        s = s.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+        path.write_text(s, encoding="utf-8")
 
 
 def last_changed(path: Path) -> str:
@@ -659,6 +689,7 @@ def main() -> None:
     book = ROOT / BOOK_DIR
     for path in sorted(book.glob("*.html")):
         if path.name == "404.html":
+            noindex(path)  # served with a 200 at /practical-marketing-science-book/404
             continue
         s = path.read_text(encoding="utf-8")
         ld = None

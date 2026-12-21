@@ -47,3 +47,14 @@
 /a-framework-for-growth-analytics-from-descriptive-to-predictive-and-prescriptive-analytics/ /practical-marketing-science-book/ 301
 /books /practical-marketing-science-book/ 301
 /books/ /practical-marketing-science-book/ 301
+
+# Junk URLs Google found through relative links on old deploys, when pages
+# were also served under folder-style URLs (e.g. /<old-post>/blog/<post>.html,
+# /about/blog.html). Send them to the real page instead of a 404.
+# A target ending in .html then gets Cloudflare's 308 to the clean URL.
+/:dir/blog/blog/:post /blog/:post 301
+/:dir/blog/:post /blog/:post 301
+/:dir/practical-marketing-science-book/:chapter /practical-marketing-science-book/:chapter 301
+/:dir/blog.html /blog 301
+/:dir/portfolio.html /portfolio 301
+/:dir/about.html /about 301
