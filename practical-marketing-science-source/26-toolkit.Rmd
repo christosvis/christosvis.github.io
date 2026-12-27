@@ -1,0 +1,97 @@
+# The analyst's toolkit {#toolkit}
+
+::: {.decision}
+Which tools and working habits make measurement work reliable and repeatable, and where newer tools (including AI assistants) help and where they need care.
+:::
+
+## Habits before tools
+
+Tools change every year; a few habits outlast them and prevent most of the errors described in this book.
+
+- **Write the plan before the data.** Hypothesis, design, metric, window, decision rule (Chapter \@ref(abtests)). A dated plan is the best defense against analyzing until something looks good.
+- **Simulate before you analyze.** Every worked example in this book used data with a known truth. Do the same for your own designs: simulate data that looks like yours, with an effect you choose, and check that the method recovers it and how often it would detect it. It costs an afternoon and regularly saves a quarter.
+- **Keep a change log** of tracking, naming, pricing, promotion and platform changes (Chapter \@ref(data)).
+- **Make analyses reproducible.** Code in version control, fixed random seeds, pinned package versions, and a record of which data snapshot an analysis used. The test: could someone else rerun it six months from now and get the same number?
+- **Separate exploration from confirmation.** Exploratory slicing generates hypotheses; confirmatory analyses test pre-specified ones. Label which is which in every readout.
+
+### Simulation-based power, in a dozen lines
+
+The simulation habit generalizes the power calculations used throughout the book. Write a function that generates one dataset under the design and returns the analysis result; run it many times with and without an effect.
+
+```{python toolkit-1}
+import numpy as np
+
+def simulate_once(rng, effect, n_regions=30, n_treated=10, days=28, noise=0.08):
+    """One geo test: daily outcomes per region, multiplicative effect in treated regions."""
+    base = rng.lognormal(np.log(100), 0.6, n_regions)
+    treated = rng.permutation(n_regions) < n_treated
+    pre = base * rng.lognormal(0, noise, n_regions)
+    post = base * rng.lognormal(0, noise, n_regions) * np.where(treated, 1 + effect, 1.0)
+    log_ratio = np.log(post / pre)
+    return log_ratio[treated].mean() - log_ratio[~treated].mean()
+
+def power(effect, sims=2000, seed=0):
+    rng = np.random.default_rng(seed)
+    null = np.array([simulate_once(rng, 0.0) for _ in range(sims)])
+    alt = np.array([simulate_once(rng, effect) for _ in range(sims)])
+    crit = np.quantile(np.abs(null), 0.95)          # 5% false positive rate under the null
+    return (np.abs(alt) > crit).mean()
+
+for e in [0.02, 0.05, 0.08]:
+    print(f"True lift {e:.0%}: power {power(e):.0%}")
+```
+
+The answer is sobering, and typical: with 30 regions, 10 treated, and region-level noise of this size, even an 8% lift is detected less than half the time. Finding that out takes seconds before a test, and a quarter of wasted spend after one. More regions, a longer pre-period, or a bigger spend change would be needed.
+
+The same pattern works for any design in this book: change `simulate_once` to match how your data is generated and how you will analyze it. Because the null distribution comes from the same simulation, the false positive rate is correct by construction, even for analyses with no textbook formula.
+
+## The core stack
+
+| Task | Typical tools | Notes |
+|:--|:--|:--|
+| Data access | SQL on the warehouse (Databricks, BigQuery, Snowflake) | Build the measurement panel once (Chapter \@ref(data)) and reuse it |
+| Analysis | Python (`pandas`, `statsmodels`, `scipy`) or R (`tidyverse`, `fixest`) | Either is fine; use what the team can review |
+| Bayesian modeling | PyMC, Stan, NumPyro; PyMC-Marketing, Meridian for MMM | Chapters \@ref(bayesmmm) to \@ref(curves) |
+| Experiments | Platform tools, in-house assignment, GeoLift, matched_markets, CausalPy | Chapters \@ref(abtests) to \@ref(quasi) |
+| Forecasting | statsmodels, Prophet, statsforecast, Chronos | Always backtest against a seasonal naive (Chapter \@ref(forecasting)) |
+| Notebooks and reports | Jupyter, marimo, Quarto, R Markdown, bookdown | Reports generated from code stay in sync with the analysis |
+| Exploration | `sweetviz`, `DataExplorer`, PyGWalker, `naniar` | Quick profiling of new data before modeling |
+| Dashboards | Looker Studio, Tableau, internal BI tools | Show intervals and thresholds, not only point estimates |
+
+Spreadsheets still have a place: quick break-even calculations, sharing small tables, and teaching. The library's Google Sheets and Excel resources include regression, logistic regression, conjoint and pricing workbooks that are useful for explaining methods to non-analysts.
+
+## AI assistants in measurement work
+
+Large language model assistants are now part of most analysts' workflow, and they are genuinely useful for drafting SQL and code, explaining unfamiliar methods, reviewing code for errors, generating simulation scaffolding, and writing first drafts of readouts. Text-to-SQL tools and AI analyst agents connected to a warehouse can answer routine questions quickly.
+
+They also fail in ways that matter specifically for measurement:
+
+- **Plausible but wrong definitions.** An assistant will choose an industry-standard definition of a metric when your company's definition differs. Check generated queries against the metric dictionary.
+- **Silent analytical choices.** Generated analyses make decisions (filters, windows, outlier handling, which comparison to make) without flagging them. Each one can change the answer.
+- **Confident causal language.** Assistants readily describe correlations as effects and before-and-after comparisons as impact. Apply the same scrutiny as to any analyst's draft (Chapter \@ref(readouts)).
+- **Data handling.** Customer and financial data should only go into tools approved for it.
+
+The practical rule is the same as for any junior collaborator: use them to go faster, review everything, and verify every number that will reach a decision against a source you trust.
+
+## Building a measurement team's library
+
+The resource library behind this book (Appendix \@ref(resources)) is an example of a habit worth copying: a shared, organized collection of methods, tools, case studies and code that the team adds to as it learns. Pair it with an internal record of your own experiments and their results, with designs, dates, outcomes and what changed afterwards. Over time, that record becomes the most valuable measurement asset you have: priors for new models, benchmarks for new tests, and evidence of what actually works in your market.
+
+## Checklist
+
+::: {.checklist}
+- Is there a written plan, dated before the data, for every confirmatory analysis?
+- Was the design checked by simulation, including its power and false positive rate?
+- Is the analysis reproducible: code in version control, seeds fixed, package versions and data snapshot recorded?
+- Are AI-generated queries and analyses reviewed against the metric dictionary and checked for silent choices?
+- Is there a shared record of past experiments and results that new work can draw on?
+:::
+
+## Further reading
+
+- *R for Data Science*
+- *Python for Data Analysis* (Wes McKinney)
+- *An Introduction to Statistical Learning*
+- *Forecasting: Principles and Practice*
+
+Full links are in Appendix \@ref(resources).

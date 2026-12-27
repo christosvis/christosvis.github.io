@@ -1,0 +1,94 @@
+# CRM and email holdouts {#crm}
+
+::: {.decision}
+Whether lifecycle messaging (email, push, in-app, SMS) actually changes customer behavior, which programs and messages to keep, and how to measure them when opens and clicks no longer mean what they used to.
+:::
+
+## Why CRM measurement is easy to get wrong
+
+CRM messages go to people who are already customers or prospects, and the people who engage with them are disproportionately the ones who were going to act anyway. "Conversions from users who clicked the email" is the purest form of the attribution problem from Chapter \@ref(attribution): engaged users click and convert, and the email takes the credit.
+
+Engagement metrics have also degraded. Mail clients that pre-fetch images (Apple's Mail Privacy Protection is the best-known example) register opens that never happened, so open rates are inflated and no longer comparable over time or across audiences. Clicks are more reliable but still measure engagement, not effect.
+
+The good news is that CRM is the easiest channel to randomize. You control who receives each message, so every program can have a holdout.
+
+## Worked example: attributed versus incremental
+
+An onboarding email program goes to 50,000 new customers, with 20% randomly held out for the program's duration. The outcome is activation (first real use of the product) within 30 days. Customers differ in underlying intent; high-intent customers activate more often *and* click emails more often. The program's true effect is a modest increase in activation.
+
+```{python crm-1}
+import numpy as np, pandas as pd
+
+rng = np.random.default_rng(24)
+n = 50_000
+intent = rng.normal(0, 1, n)
+holdout = rng.random(n) < 0.20
+p_base = 1 / (1 + np.exp(-(-0.8 + 1.2 * intent)))            # activation without emails
+TRUE_EFFECT = 0.03                                           # +3 points for those who receive the program
+activated = rng.random(n) < np.where(holdout, p_base, np.clip(p_base + TRUE_EFFECT, 0, 1))
+clicked = ~holdout & (rng.random(n) < 1 / (1 + np.exp(-(-1.5 + 1.0 * intent))))
+
+attributed = (activated & clicked).sum()                    # "activated after clicking an email"
+rate_send, rate_hold = activated[~holdout].mean(), activated[holdout].mean()
+incremental = (rate_send - rate_hold) * (~holdout).sum()
+se = np.sqrt(rate_send * (1 - rate_send) / (~holdout).sum() + rate_hold * (1 - rate_hold) / holdout.sum())
+print(f"Activation: send group {rate_send:.1%}, holdout {rate_hold:.1%}, "
+      f"difference {rate_send - rate_hold:+.1%} (95% CI {rate_send - rate_hold - 1.96*se:+.1%} to "
+      f"{rate_send - rate_hold + 1.96*se:+.1%})")
+print(f"Attributed activations (clicked, then activated): {attributed:,}")
+print(f"Incremental activations (vs holdout):            {incremental:,.0f}")
+print(f"Attributed / incremental:                        {attributed / incremental:.1f}x")
+```
+
+The program works: activation is about two points higher in the send group (the true effect is three), and the holdout comparison says so with a usable interval. But "activated after clicking" overstates its contribution several times over, because clickers are the customers most likely to activate anyway. A program judged on attributed numbers looks like a large win; judged on the holdout, it is a real but modest one. That difference decides how much to invest in it, and whether a more ambitious program would pay.
+
+## Holdout designs for CRM
+
+- **Per-campaign holdouts**: a random 5% to 20% of each send's audience receives nothing. Good for testing individual campaigns, but many small campaigns each have little power.
+- **Program-level holdouts**: a random share of customers excluded from an entire program (onboarding, re-engagement) for its full duration. Measures the program's total effect, which is usually what decisions are about.
+- **Global holdout**: a small, persistent random group (often 2% to 5%) that receives no marketing messages at all, refreshed periodically. Measures the cumulative effect of all CRM over months, including fatigue and unsubscribes, which campaign-level tests miss.
+- **Message tests within the send group**: A/B tests between versions, with the holdout still in place, so you learn both which version is better and whether either beats nothing.
+
+Size the holdout from the effect you need to detect. Activation effects of a few percentage points need thousands of customers in the holdout; effects on revenue per customer, which is far noisier, need more (Chapter \@ref(abtests)).
+
+```{python crm-2}
+from scipy import stats
+z = stats.norm.ppf(0.975) + stats.norm.ppf(0.8)
+p = 0.35
+rows = []
+for audience in [10_000, 50_000, 200_000]:
+    for share in [0.05, 0.10, 0.20]:
+        n_h, n_s = audience * share, audience * (1 - share)
+        rows.append({"audience": f"{audience:,}", "holdout share": f"{share:.0%}",
+                     "MDE (points)": round(100 * z * np.sqrt(p * (1 - p) * (1 / n_h + 1 / n_s)), 2)})
+tbl = pd.DataFrame(rows).pivot(index="audience", columns="holdout share", values="MDE (points)")
+print(tbl.loc[["10,000", "50,000", "200,000"], ["5%", "10%", "20%"]].to_string())
+```
+
+With small audiences and small holdouts, only large effects are detectable. Many CRM programs have true effects of one or two points; for them, a 5% holdout on 10,000 customers is unlikely to show anything, and the honest conclusion from a null result is "we could not detect an effect smaller than about six points".
+
+::: {.pitfall}
+Using open rates or "conversions after click" to evaluate CRM. Opens are inflated by privacy features; clicks select engaged users. Use randomized holdouts and measure the outcome itself.
+:::
+
+## Guardrails and long-term effects
+
+Messages have costs that a single campaign readout misses: unsubscribes and spam complaints remove people from future reach, and message fatigue can lower response to everything that follows. Track unsubscribe and complaint rates as guardrail metrics in every test, and use the global holdout to see the net effect of the whole program over months. A campaign that wins its own test while raising unsubscribes can still lose overall.
+
+Also watch for **targeting by uplift rather than by engagement** (Chapter \@ref(churn)): the customers most likely to respond to a re-engagement message are not always the least engaged ones, and some highly engaged customers react negatively to extra messages.
+
+## Checklist
+
+::: {.checklist}
+- Does every CRM program have a randomized holdout, sized from the effect that matters?
+- Is there a persistent global holdout measuring the cumulative effect of all messaging?
+- Are results read on the outcome (activation, transactions, revenue), not on opens or post-click conversions?
+- Are unsubscribes, complaints and long-run engagement tracked as guardrails?
+- Are message A/B tests run with a no-message holdout still in place?
+:::
+
+## Further reading
+
+- *CausalML* and *EconML* for uplift modeling of message targeting.
+
+Full links are in Appendix \@ref(resources).

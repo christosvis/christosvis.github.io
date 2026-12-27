@@ -1,0 +1,83 @@
+---
+title: "Practical Marketing Science"
+subtitle: "A field guide to measuring what marketing actually does"
+author:
+  - "Christos Visvardis"
+  - "[visvardis.com](https://visvardis.com/)"
+date: "October 2026"
+site: bookdown::bookdown_site
+documentclass: book
+description: "A practical book for marketing science practitioners: experiments, marketing mix models, attribution, customer analytics and the judgment that ties them together."
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE, fig.align = "center",
+                      out.width = "88%", dpi = 300, dev = "png",
+                      jupyter_compat = TRUE)   # print only the last expression of a chunk, as notebooks do
+# Point RETICULATE_PYTHON at an environment with requirements.txt installed
+library(reticulate)
+# Numbers quoted in the text of Chapters 10 and 12 come straight from the code output
+f2 <- function(x) sprintf("%.2f", x)
+r <- function(channel, column) py$nums[[column]][[channel]]
+g <- function(model, column) format(round(py$gains[[model]][[column]]), big.mark = ",")
+```
+
+```{python plot-style, include=FALSE}
+import matplotlib as mpl
+from cycler import cycler
+mpl.rcParams.update({
+    "figure.dpi": 300, "savefig.dpi": 300,
+    "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
+    "axes.prop_cycle": cycler(color=["#1F4E79", "#C8102E", "#9A5B00", "#2E6B3A", "#6B6B6B"]),
+})
+```
+
+# Preface {-}
+
+This book is for people whose job is to answer a deceptively simple question: *what did our marketing actually do?*
+
+You might sit in a growth team, an analytics team, an agency or a consultancy. You probably already know how to write SQL, fit a regression and read a confidence interval. What tends to be missing is not technique but judgment: which method fits which question, what each method can and cannot tell you, and how to turn a model output into a budget decision someone will act on. That is the gap this book tries to close.
+
+## How this book is organized {-}
+
+The book is organized around the decisions a measurement team supports, not around techniques. Most chapters follow the same shape:
+
+1. **The decision the chapter supports**, stated up front.
+2. **The method**, explained just far enough to use it correctly.
+3. **A worked example** on simulated data, so you can see the method recover (or fail to recover) a known truth.
+4. **Pitfalls**: the ways the method goes wrong in practice and how to spot them.
+5. **A checklist** to run before you trust a result.
+6. **Further reading**, an annotated selection from the resource library in Appendix \@ref(resources).
+
+Simulated data is a deliberate choice. With real data you never know the true answer, so you cannot tell whether a method worked. With simulated data you set the truth yourself and then check what the method recovers. Every example in the book is reproducible from the code shown.
+
+## Contents at a glance {-}
+
+The parts build on each other but can be read out of order: each chapter states the decision it supports and points back to the earlier material it relies on.
+
+| Part | Chapters |
+|:---|:---|
+| I. Foundations | 1. What marketing science is for · 2. Data and signal foundations · 3. Causal thinking for marketers · 4. Bayesian reasoning in practice |
+| II. Experiments | 5. A/B tests that hold up · 6. Geo experiments · 7. Quasi-experiments: DiD, CausalImpact, synthetic control · 8. Reading platform lift studies |
+| III. Models | 9. Marketing mix modeling end to end · 10. Bayesian MMM in practice · 11. Validating and calibrating MMM · 12. Response curves and budget optimization · 13. Attribution and its limits · 14. Triangulation: deciding under contradictory evidence |
+| IV. Customers | 15. Cohorts, retention, LTV and payback · 16. Churn and survival analysis · 17. Segmentation |
+| V. Brand, pricing, demand | 18. Brand measurement · 19. Pricing research and elasticities · 20. Forecasting and anomaly detection |
+| VI. Channel playbooks | 21. Paid search · 22. Paid social and creative fatigue · 23. SEO measurement · 24. CRM and email holdouts |
+| VII. Practice | 25. Readouts that change decisions · 26. The analyst's toolkit |
+| Appendices | A. Resource library · B. Glossary · C. All checklists in one place |
+
+## Code and tools {-}
+
+Examples are in Python. Parts I and II use only `numpy`, `pandas`, `scipy`, `statsmodels` and `matplotlib`, so that they run anywhere. Part III adds PyMC for Bayesian marketing mix models; those models are fitted once by `fit_models.py` (a few minutes on a laptop) and the chapters load the saved results. Where R has the better tool (GeoLift, Robyn, CausalImpact's original implementation), the text points to it.
+
+The book itself is built with [bookdown](https://bookdown.org/).
+
+## A note on sources {-}
+
+The further-reading sections draw on a curated library of public resources: package documentation, blog posts, courses and open-source code from the marketing science community. The text of this book is original; the resources are pointers for going deeper. Links rot, so where a resource has moved, search for its title.
+
+## Contact {-}
+
+Website: [visvardis.com](https://visvardis.com/)
+
+LinkedIn: [linkedin.com/in/cvis](https://www.linkedin.com/in/cvis/)

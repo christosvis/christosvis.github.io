@@ -1,0 +1,129 @@
+# (PART) Brand, pricing and demand {-}
+
+# Brand measurement {#brand}
+
+::: {.decision}
+Whether brand-building activity is working, which leading indicators to track while its slower effects build up, and what growth through brand actually looks like in customer data.
+:::
+
+## The measurement problem with brand
+
+Most of the methods in Parts II and III measure effects that appear within days or weeks. Brand activity is meant to work over months and years: making the brand easier to think of and easier to choose when the need arises. Short-window experiments and standard MMMs mostly miss that, and teams that judge brand spend on short-window performance metrics tend to cut it.
+
+Brand measurement therefore relies on three complementary kinds of evidence:
+
+| Evidence | Examples | Strength | Weakness |
+|:--|:--|:--|:--|
+| Attitudinal surveys | Prompted and unprompted awareness, consideration, brand lift studies | Directly measures mental availability | Stated, not behavioral; small samples; slow and costly to track |
+| Behavioral leading indicators | Branded search volume, share of search, direct traffic, brand-term click share | Cheap, frequent, behavioral | Contaminated by own paid search, PR, seasonality; correlation only |
+| Long-window causal tests | Geo tests with long post-periods on brand and business outcomes; MMM with long-term components | Causal | Expensive, slow, low power |
+
+None of these alone settles the question. Together, and tracked consistently over time, they show whether brand investment is building the base that performance marketing then converts.
+
+## Share of search
+
+Share of search is a brand's share of all branded searches in its category: searches for your brand name divided by searches for your brand plus your main competitors. Work published through the IPA found that share of search tends to lead market share, often by several months, across a range of categories. It has become popular because it is cheap, available weekly, and comparable across markets.
+
+Two technical points matter more than they seem.
+
+- **Use the share, not the volume.** Raw branded search volume rises and falls with category demand and seasonality. Dividing by the category total removes most of that.
+- **Correlate changes, not levels.** Two trending series correlate strongly at every lag, which says nothing about which leads which.
+
+### Worked example: finding a lead that is really there
+
+We simulate six years of monthly data in which a brand's share of search grows after a campaign and market share follows six months later.
+
+```{python brand-1}
+import numpy as np, pandas as pd
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(18)
+M, LEAD = 72, 6
+t = np.arange(M)
+sos = 0.20 + 0.08 / (1 + np.exp(-(t - 30) / 5)) + np.cumsum(rng.normal(0, 0.004, M))
+market_share = np.r_[np.full(LEAD, 0.18), 0.9 * sos[:-LEAD]] + rng.normal(0, 0.004, M)
+
+def lagged_corr(x, y, k):
+    return np.corrcoef(x[:len(x) - k], y[k:])[0, 1]
+
+lags = range(13)
+levels = [lagged_corr(sos, market_share, k) for k in lags]
+changes = [lagged_corr(np.diff(sos), np.diff(market_share), k) for k in lags]
+print(pd.DataFrame({"levels": levels, "monthly changes": changes},
+                   index=pd.Index(lags, name="lead of SoS (months)")).round(2).T.to_string())
+```
+
+```{python sos-plot, fig.cap="Cross-correlation between share of search and market share at different leads. Levels correlate highly at every lead; changes reveal the true six-month lead."}
+fig, ax = plt.subplots(figsize=(7, 2.7))
+ax.plot(list(lags), levels, marker="o", label="Levels")
+ax.plot(list(lags), changes, marker="o", label="Monthly changes")
+ax.axvline(LEAD, ls=":", color="#6B6B6B")
+ax.set_xlabel("Months by which share of search leads market share")
+ax.set_ylabel("Correlation")
+ax.legend()
+plt.tight_layout()
+plt.show()
+```
+
+The level correlations sit above 0.9 at every lead: they would support almost any story. The correlations of monthly changes peak clearly at the true lead. Even then, the result is a correlation. It makes share of search a useful **leading indicator** for tracking, not proof that whatever raised it will raise market share.
+
+::: {.pitfall}
+Reading your own branded search volume as a pure brand signal. It also rises with your paid search coverage, PR spikes, product incidents and seasonality, and it can be bought: bidding on your own brand terms changes how people search. Use share of search against competitors, and keep a change log of events that move it.
+:::
+
+**Practical notes.** Search-trend tools return sampled, relative indices, which are noisy for small brands and change slightly between downloads; average several pulls or use a keyword-volume tool. Choose the competitor set once and keep it fixed. Track by country: share of search is only comparable within a market and language.
+
+## What brand growth looks like: double jeopardy
+
+Ehrenberg-Bass research on buying behavior, built on the NBD-Dirichlet model, describes regularities that hold across categories and countries. The most useful for marketers is **double jeopardy**: smaller brands have far fewer buyers, and those buyers are also slightly less loyal. Brands differ mostly in how many people buy them (penetration), much less in how often their buyers buy.
+
+The Dirichlet model generates this from two simple assumptions: each customer buys the category at their own steady rate (a negative binomial distribution of purchase counts), and chooses among brands with their own steady propensities, which vary across customers according to a Dirichlet distribution centered on market shares.
+
+```{python brand-3}
+n_customers = 20_000
+shares = np.array([0.35, 0.25, 0.18, 0.12, 0.10])
+rate = rng.gamma(1.5, 4 / 1.5, n_customers)                 # category purchases per year (mean 4)
+purchases = rng.poisson(rate)
+propensity = rng.dirichlet(6 * shares, size=n_customers)    # each customer's brand preferences
+buys = np.array([rng.multinomial(k, p) for k, p in zip(purchases, propensity)])
+
+buyers = buys > 0
+tbl = pd.DataFrame({
+    "market share": buys.sum(0) / buys.sum(),
+    "penetration": buyers.mean(0),
+    "purchases per buyer": buys.sum(0) / buyers.sum(0),
+    "share of category (buyers)": [(buys[buyers[:, j], j] / buys[buyers[:, j]].sum(1)).mean() for j in range(5)],
+}, index=[f"Brand {c}" for c in "ABCDE"])
+print(tbl.round(2).to_string())
+```
+
+Brand A has three and a half times brand E's market share. Most of that gap is penetration: A reaches well over twice as many buyers as E. Purchase frequency and loyalty (share of category requirements among the brand's own buyers) differ much less. This is double jeopardy, and it holds in real panel data far beyond this simulation.
+
+The practical implication is the main reason brand measurement matters. Growth comes mainly from reaching more category buyers, including light and occasional ones, not from making existing customers more loyal. A brand that grows should see **penetration and reach-related metrics** move first: awareness among category buyers, share of search, new-customer counts. A loyalty program that raises purchase frequency without adding buyers usually moves market share very little.
+
+## Measuring brand effects causally
+
+The only fully causal evidence for brand effects comes from experiments with long enough windows. Two designs work in practice.
+
+- **Long geo tests**: run brand activity (for example TV or video) in some regions and not others for a quarter or more, and track branded search, direct traffic and business outcomes over the test and a long cooldown. Effects on branded search show up quickly; effects on acquisition take longer.
+- **Halo checks in performance tests**: when testing a performance channel, also measure branded search, direct and organic traffic in test and control. A channel that looks weak on its own conversions may be lifting the others.
+
+MMMs can include long-term components (slowly decaying adstock on brand activity, or a time-varying base that responds to brand spend), but these are among the hardest things for an MMM to identify. Treat them as hypotheses to test, not results.
+
+## Checklist
+
+::: {.checklist}
+- Is brand health tracked with a fixed set of metrics and a fixed competitor set, by market, over time?
+- Is share of search used rather than raw branded search volume, and are changes rather than levels correlated?
+- Is there a change log for events that move branded search (paid brand bidding, PR, incidents)?
+- Are penetration and new-customer metrics tracked alongside loyalty metrics?
+- Do performance experiments also record halo outcomes (branded search, direct, organic)?
+- Are brand effects judged on windows long enough for them to appear?
+:::
+
+## Further reading
+
+- *Share of search reporting* (We Discover)
+- *Google's Brand Measurement Playbook*.
+
+Full links are in Appendix \@ref(resources).

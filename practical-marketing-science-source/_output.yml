@@ -1,0 +1,13 @@
+bookdown::gitbook:
+  css: style.css
+  split_by: chapter
+  config:
+    toc:
+      collapse: section
+      before: |
+        <li><a href="index.html">Practical Marketing Science</a></li>
+      after: |
+        <li><a href="https://bookdown.org/" target="blank">Built with bookdown</a></li>
+    sharing: false
+    edit: null
+    download: null

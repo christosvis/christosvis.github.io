@@ -1,0 +1,101 @@
+# (PART) Practice {-}
+
+# Readouts that change decisions {#readouts}
+
+::: {.decision}
+How to write up an analysis or experiment so that the people who decide can act on it correctly: what to say first, how to state uncertainty without hedging, and how to report results that are weak, null or mixed.
+:::
+
+## The readout is part of the method
+
+An analysis that is right but misread has the same effect as one that is wrong. Most measurement failures in practice are not statistical errors but communication ones: a non-significant result reported as a small win, an interval dropped on the way into a slide, an observational estimate presented with the authority of an experiment, a caveat buried on page four that would have changed the decision.
+
+The structure below works for experiment readouts, model results and ad-hoc "did it work?" answers alike.
+
+## A structure that works
+
+1. **The verdict and how sure you are, in one or two sentences.** "The heavy-up paid back with an iROAS of about 1.4, but the test cannot rule out a loss (95% interval 0.3 to 2.4)." The reader who stops here should still make the right decision.
+2. **What we did.** Design (experiment, quasi-experiment, model, observational), dates, markets, sample, primary metric and its window. Two to five lines.
+3. **Results.** The primary metric with its interval, then secondary metrics and guardrails, in a table. Every number has a source.
+4. **What we checked.** Data quality, sample ratio, pre-period fit, placebo tests, sensitivity. One line each, with the outcome.
+5. **Caveats that could change the conclusion.** Not a list of every limitation; only those that would change what the reader should do.
+6. **Recommendation.** What to do, who owns it, by when, and what would change the recommendation.
+
+The order matters. Leading with method and caveats and ending with the answer protects the analyst and fails the reader.
+
+## Saying how sure you are
+
+Uncertainty is part of the result, not a disclaimer. A few conventions keep it precise without hedging every sentence.
+
+- **Always give the interval with the estimate**, and say what the interval is (95% confidence, 90% credible). "Lift 3.8% (95% CI 0.8% to 6.6%)".
+- **Say what the result rules out.** "The test rules out a lift above 7%" is often more useful than the point estimate.
+- **Report null results as results.** "We could not detect an effect; the test could have detected effects of 4% or more" is a finding. "A small positive lift (not significant)" is not; it invites the reader to treat noise as signal.
+- **Name the design's strength.** Experiments, quasi-experiments and models deserve different levels of confidence (Chapter \@ref(causal)). Say which one this is in the first paragraph.
+- **Disclose the analysis path.** How many metrics and segments were examined, whether the test was read before its planned end, and whether the analysis plan changed. These change how much the result should be trusted (Chapter \@ref(abtests)).
+
+A simple language ladder helps keep wording consistent across a team:
+
+| Evidence | Wording |
+|:--|:--|
+| Interval excludes zero, design is an experiment | "X increased Y by about Z (interval)" |
+| Interval excludes zero, quasi-experimental or model-based | "X is associated with an increase of about Z; the design cannot rule out [named confounders]" |
+| Interval includes zero, test well powered | "We found no effect larger than [MDE]" |
+| Interval includes zero, test underpowered | "The test was too small to tell; effects below [MDE] were undetectable" |
+
+## Showing uncertainty in charts
+
+Bar charts of point estimates hide exactly what the reader needs. Show intervals.
+
+```{python readout-plot, fig.cap="The same results twice. Left: bars of point estimates suggest a clear ranking. Right: estimates with 95% intervals show that only one effect is distinguishable from zero and the ranking is uncertain."}
+import numpy as np
+import matplotlib.pyplot as plt
+
+segments = ["DE", "IT", "FR", "ES"]
+est = np.array([4.1, 2.6, 1.9, -0.8])
+half = np.array([2.2, 3.1, 2.9, 3.4])            # half-width of 95% interval
+
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 2.7), sharey=False)
+a1.bar(segments, est, color="#1F4E79")
+a1.set_title("Point estimates only")
+a1.set_ylabel("Lift (%)")
+y = np.arange(4)[::-1]
+a2.errorbar(est, y, xerr=half, fmt="o", capsize=4, color="#1F4E79")
+a2.axvline(0, color="#6B6B6B", lw=0.8)
+a2.set_yticks(y, segments)
+a2.set_title("With 95% intervals")
+a2.set_xlabel("Lift (%)")
+plt.tight_layout()
+plt.show()
+```
+
+The left chart invites a ranking of markets and a decision to cut Spain. The right chart shows that only Germany's effect is distinguishable from zero, that the four intervals overlap heavily, and that a country ranking would mostly reflect noise. With four countries examined, the chance of at least one spurious "significant" result is already about one in five; a cut by country should be labeled as exploratory unless it was planned.
+
+Other habits worth keeping: put the decision threshold (break-even, target CPA) on the chart; avoid dual axes; label units; and keep the same scale across charts that will be compared.
+
+## An example: two versions of the same readout
+
+**Version A.** *"The Q2 heavy-up test in 8 regions showed a +3.8% lift in sign-ups (p = 0.01), delivering 1,040 incremental conversions and an iROAS of 1.39. Recommend rolling out the higher spend level nationally."*
+
+**Version B.** *"The heavy-up increased sign-ups in the test regions by about 4% (95% interval 1% to 7%), so the extra spend did drive some conversions. At 120 EUR per conversion, that is an iROAS of about 1.4, but the interval runs from 0.3 to 2.4, so we cannot rule out that the extra spend lost money. Design: stratified randomized geo test, 8 of 40 regions, 30 days, backend sign-ups, synthetic control with placebo-based intervals; pre-period fit 3.4% MAPE. Recommendation: keep the higher level in the test regions for another 30 days to narrow the interval, rather than rolling out nationally now (owner: channel lead; decision date: end of next month). A national roll-out at this spend level would be a bet with roughly a one-in-four chance of losing money."*
+
+Version A is shorter and sounds more decisive, and it would lead to a decision the evidence does not support. Version B gives the same headline, the uncertainty that matters, and a recommendation proportionate to it.
+
+## Checklist
+
+::: {.checklist}
+- Does the readout open with the verdict and the confidence in it?
+- Is the design named in the first paragraph, with observational results labeled as such?
+- Does every estimate have an interval, a sample size, a time window and a source?
+- Are null results reported with the effect size that could have been detected?
+- Are the number of comparisons and any interim looks disclosed?
+- Do charts show intervals and decision thresholds?
+- Does the recommendation have an owner, a date and a statement of what would change it?
+:::
+
+## Further reading
+
+- *Data visualization*: *Fundamentals of Data Visualization* (Claus Wilke), *Data to viz*, and the Python and R graph galleries.
+- *Statistical Thinking for the 21st Century* (Poldrack) on communicating uncertainty.
+- The Google measurement playbook for examples of readout conventions in industry.
+
+Full links are in Appendix \@ref(resources).

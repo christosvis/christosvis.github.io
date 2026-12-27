@@ -1,0 +1,7 @@
+_cache/
+_book/
+_bookdown_files/
+__pycache__/
+*.rds
+.venv/
+.DS_Store
