@@ -65,6 +65,7 @@ Chapter \@ref(geo).
 
 - Is the geo unit the smallest one at which media and outcomes can both be separated, with spillover considered?
 - Was assignment randomized (ideally stratified), and is the method fixed in advance?
+- Was the estimator chosen on pre-period data, and do its intervals hold up in placebo windows?
 - Does a pre-test power analysis on historical data give an MDE worth testing for?
 - Is the treatment type (go-dark, heavy-up, scale-back) matched to the decision (average versus marginal return)?
 - Is delivery verified by region, so that the treatment actually happened as designed?
@@ -89,11 +90,14 @@ Chapter \@ref(lift).
 
 - Is the outcome the platform's tracked conversion or your system-of-record conversion?
 - Is the result intent-to-treat or per reached user, and does any comparison mix the two?
+- If the result is per reached user, how were comparable holdout users identified (placebo ads, simulated or live ghost ads)?
+- Do the group sizes match the planned split?
 - How many conversions were in the holdout, and what MDE did the design have?
 - Which confidence or credibility level is reported?
 - Did budget, bidding or creative change during the study?
 - Is the incrementality factor computed with its interval and stored with the conditions it was measured under (platform, campaign type, market, attribution setting, date)?
 - If the result is applied to another market, campaign or spend level, is that stated as an assumption?
+- For a brand lift study, are response rates similar in both groups, and are the answers weighted for non-response?
 
 ## Marketing mix modeling end to end {-}
 
@@ -137,6 +141,7 @@ Chapter \@ref(curves).
 - Are optimizer bounds kept within the historically observed spend range?
 - Is the expected gain reported with its uncertainty and the probability of a loss?
 - Is the recommendation implemented as a measurable step (heavy-up or scale-back test) rather than all at once?
+- Does spend still vary enough for the model to keep learning, and are interval widths tracked across refits?
 
 ## Attribution and its limits {-}
 
@@ -201,6 +206,7 @@ Chapter \@ref(brand).
 - Are penetration and new-customer metrics tracked alongside loyalty metrics?
 - Do performance experiments also record halo outcomes (branded search, direct, organic)?
 - Are brand effects judged on windows long enough for them to appear?
+- Does any modeled long-term effect rest on more than a slow adstock, with its horizon and its fading assumption stated?
 
 ## Pricing research and elasticities {-}
 

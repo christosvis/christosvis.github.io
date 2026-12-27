@@ -41,6 +41,7 @@ This appendix collects the public resources the further-reading sections draw on
 
 ### Regression {-}
 
+- [Using R for Introductory Econometrics](https://www.urfie.net/), also in Python and Julia (urfie.net)
 - [Some useful equations for nonlinear regression in R](https://www.statforbiology.com/nonlinearregression/usefulequations)
 - [Interpret Logistic Regression Coefficients](https://quantifyinghealth.com/interpret-logistic-regression-coefficients/)
 - [Interpret the Logistic Regression Intercept](https://quantifyinghealth.com/interpret-logistic-regression-intercept/)
@@ -78,7 +79,11 @@ This appendix collects the public resources the further-reading sections draw on
 
 ### Geo tests {-}
 
-- [Meta GeoLift](https://facebookincubator.github.io/GeoLift/) (facebookincubator.github.io)
+- [Meta GeoLift for Python](https://facebookincubator.github.io/GeoLift/) (facebookincubator.github.io)
+- [causewise, the continuation of GeoLift for R](https://causewise.dev/) (causewise.dev)
+- [Synthetic Difference in Differences](https://arxiv.org/abs/1812.09970) (arxiv.org)
+- [Ghost Ads: Improving the Economics of Measuring Online Ad Effectiveness](https://doi.org/10.1509/jmr.15.0297) (doi.org)
+- [To Catch an Uplift: Measuring the Impact of Ads on Netflix](https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d) (netflixtechblog.com)
 - [Commuting Zones package](https://github.com/facebookincubator/CommutingZones) (github.com)
 - [Google Geo Experiment](https://github.com/google/GeoexperimentsResearch) (github.com)
 - [Synthetic Control TidySynth](https://github.com/edunford/tidysynth) (github.com)
@@ -122,6 +127,7 @@ This appendix collects the public resources the further-reading sections draw on
 ### Budget Optimization {-}
 
 - [Dorfman-Steiner theorem](https://mpra.ub.uni-muenchen.de/10565/1/MPRA_paper_10565.pdf) (mpra.ub.uni-muenchen.de)
+- [Earning and Learning in Marketing Mix Models](https://arxiv.org/abs/2612.13736) (arxiv.org), with [code](https://github.com/pymc-labs/mmm-loop)
 
 ### Attribution {-}
 
@@ -164,6 +170,9 @@ This appendix collects the public resources the further-reading sections draw on
 ### Brand Measurement {-}
 
 - [Google's Brand Measurement Playbook](https://www.thinkwithgoogle.com/_qs/documents/18392/Modern_Brand_Measurement_Playbook.pdf) (thinkwithgoogle.com)
+- [Modelling short- and long-term marketing effects in the consumer purchase journey](https://doi.org/10.1016/j.ijresmar.2021.06.006) (doi.org)
+- [Bayesian VECM for long-term brand effects](https://towardsdatascience.com/bayesian-vecm-for-long-term-brand-effects-explained-and-stress-tested/) (towardsdatascience.com), with the [bayesian_vecm package](https://github.com/raz1470/bayesian_vecm)
+- [Long-term brand effects with brand metrics](https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_brand_metrics_long_term.html) (pymc-marketing.io)
 
 ### Share of Search {-}
 

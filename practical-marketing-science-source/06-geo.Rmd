@@ -162,11 +162,14 @@ The point estimate says the heavy-up paid back, with an iROAS around 1.4. The in
 ## Analysis methods in practice
 
 - **Difference-in-differences ratio**: the treated regions' post/pre ratio divided by the controls' post/pre ratio. Transparent, but sensitive to regions drifting apart.
-- **Synthetic control**, as above, and its augmented variants (GeoLift uses an augmented synthetic control with a ridge correction for imperfect pre-period fit).
+- **Synthetic control**, as above, and its augmented variants, which add a ridge correction for imperfect pre-period fit (the original R GeoLift, now continued as causewise, works this way).
+- **Synthetic difference-in-differences**: weights the control regions as synthetic control does, weights the pre-period days as well, and then takes a difference-in-differences on the weighted data. Treated and control regions may sit at different levels, as long as the weighted controls move in parallel with the treated regions. Meta's Python GeoLift adds the ridge correction to it and uses the result by default when two or more regions are treated.
 - **Time-based regression** (Google's GeoexperimentsResearch): regress the treated aggregate on the control aggregate in the pre-period and predict forward.
 - **Trimmed match** (Google): a robust estimator for paired designs that trims the most extreme pairs, useful when a few regions behave very differently.
 
 With a good design, these methods usually agree within their uncertainty. When they disagree sharply, check the pre-period fit and look for a region with an unusual event during the test.
+
+Choose the estimator before looking at the test period, not after. A fair way is to hold out stretches of the pre-period, predict them with each candidate, and keep the one with the smallest error. Check the intervals the same way: run the whole procedure on pre-period windows where nothing happened, and count how often the 95% interval contains zero. If it is clearly less than 95% of the time, the intervals are too narrow. In Meta's published simulations, intervals from plain and augmented synthetic control covered the truth about five percentage points less often than they claimed.
 
 ::: {.pitfall}
 Reading the test while it is running and extending it "until it becomes significant". The peeking problem from Chapter \@ref(abtests) applies to geo tests too, and with few units it is worse. Fix the duration from the power analysis.
@@ -185,6 +188,7 @@ Reading the test while it is running and extending it "until it becomes signific
 ::: {.checklist}
 - Is the geo unit the smallest one at which media and outcomes can both be separated, with spillover considered?
 - Was assignment randomized (ideally stratified), and is the method fixed in advance?
+- Was the estimator chosen on pre-period data, and do its intervals hold up in placebo windows?
 - Does a pre-test power analysis on historical data give an MDE worth testing for?
 - Is the treatment type (go-dark, heavy-up, scale-back) matched to the decision (average versus marginal return)?
 - Is delivery verified by region, so that the treatment actually happened as designed?
@@ -194,7 +198,9 @@ Reading the test while it is running and extending it "until it becomes signific
 
 ## Further reading
 
-- *GeoLift* (Meta) documentation, walkthrough and the *Inverse GeoLift* post. The most complete open-source geo testing workflow, in R.
+- *GeoLift* (Meta) documentation. Meta's geo testing package, rewritten in Python in 2026: test design, power, synthetic difference-in-differences and open benchmarks.
+- *causewise*. The maintained continuation of the original GeoLift for R, by its creator, including the walkthrough. Existing GeoLift scripts run with only the library name changed.
+- *Synthetic Difference in Differences* (Arkhangelsky and co-authors). The paper behind the method.
 - *Commuting Zones* (Meta). Geographic units designed to reduce spillover.
 - Google's *matched_markets* (with design and post-analysis notebooks), *trimmed_match* and *GeoexperimentsResearch* (time-based regression).
 - *tidysynth* (R) and *pysyncon*, *mlsynth* (Python) for synthetic control.

@@ -68,7 +68,7 @@ The parts build on each other but can be read out of order: each chapter states 
 
 ## Code and tools {-}
 
-Examples are in Python. Parts I and II use only `numpy`, `pandas`, `scipy`, `statsmodels` and `matplotlib`, so that they run anywhere. Part III adds PyMC for Bayesian marketing mix models; those models are fitted once by `fit_models.py` (a few minutes on a laptop) and the chapters load the saved results. Where R has the better tool (GeoLift, Robyn, CausalImpact's original implementation), the text points to it.
+Examples are in Python. Parts I and II use only `numpy`, `pandas`, `scipy`, `statsmodels` and `matplotlib`, so that they run anywhere. Part III adds PyMC for Bayesian marketing mix models; those models are fitted once by `fit_models.py` (a few minutes on a laptop) and the chapters load the saved results. Where R has the better tool (Robyn, CausalImpact's original implementation), the text points to it.
 
 The book itself is built with [bookdown](https://bookdown.org/).
 

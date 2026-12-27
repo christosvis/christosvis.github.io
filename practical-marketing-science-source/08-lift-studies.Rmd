@@ -69,6 +69,18 @@ The calculation above compares everyone randomized to the test group with everyo
 
 Some studies instead report the effect per **reached** user, comparing exposed users with holdout users who would have been exposed. If only 45% of the test group was reached, and unreached users were unaffected, the effect per reached user is the intent-to-treat effect divided by 0.45. Both numbers are legitimate. Mixing them up overstates or understates the effect by a factor of two or more, so check which one the report gives before comparing studies.
 
+The per-reached number is only as good as the platform's way of finding the holdout users who *would have been* exposed. Comparing exposed test users with the whole holdout does not work: the people an ad reaches are more active and better targeted than the average eligible user, so they convert more even if the ad does nothing. Platforms solve this in one of three ways:
+
+- **Placebo ads.** The holdout sees an unrelated ad in the same slot. The comparison is clean, but someone pays for the placebo, and the placebo is itself an exposure.
+- **Simulated ghost ads.** The platform estimates afterwards which holdout users would have been served. This costs nothing in media, but the result depends on the simulation being right.
+- **Ghost ads in the live auction.** The study ad takes part in the auction for holdout users too. When it wins, it is withheld, the runner-up is shown, and a "ghost impression" is logged. Both groups then have exposure records created by the same process.
+
+Ask which one your platform uses. If the answer is none of them, use the intent-to-treat result only.
+
+### Check the split before the result
+
+Compare the test and holdout sizes with the split that was planned, exactly as in an A/B test (Chapter \@ref(abtests)). In the example above, a 10% holdout of 2.2 million users should contain close to 200,000 people. A sample ratio mismatch means that something other than chance decided who was counted, and no analysis afterwards reliably repairs that. For a per-reached result, run the same check on exposed users against ghost-exposed users. If the platform does not report group sizes, ask for them.
+
 ## Sizing the holdout
 
 Holdout size trades precision against cost: holdout users are not advertised to, so a bigger holdout means more conversions forgone during the study. The table shows the minimum detectable relative lift (80% power, 5% two-sided) for the audience and baseline rate above, by holdout share.
@@ -104,21 +116,28 @@ Extending a lift result to another market, campaign type or spend level without 
 
 Brand lift studies survey users in exposed and holdout groups about ad recall, awareness, consideration or intent. They measure stated attitudes, not behavior, and typically have small response samples, so their intervals are wide. They are useful for comparing creative or formats on upper-funnel goals, and as a sanity check that a brand campaign registers at all. They are not evidence of incremental conversions or revenue; for that, use conversion lift or geo tests on business outcomes.
 
+They also have a problem that conversion studies do not: most people ignore the survey. If the ad changes who answers, for example because people who noticed the brand are more willing to respond, the two groups of respondents are no longer comparable even though the original groups were. Ask for the response rate in each group, and whether answers are weighted to represent everyone who was exposed. Weighting helps, but only for characteristics the platform can observe.
+
 ## Checklist
 
 ::: {.checklist}
 - Is the outcome the platform's tracked conversion or your system-of-record conversion?
 - Is the result intent-to-treat or per reached user, and does any comparison mix the two?
+- If the result is per reached user, how were comparable holdout users identified (placebo ads, simulated or live ghost ads)?
+- Do the group sizes match the planned split?
 - How many conversions were in the holdout, and what MDE did the design have?
 - Which confidence or credibility level is reported?
 - Did budget, bidding or creative change during the study?
 - Is the incrementality factor computed with its interval and stored with the conditions it was measured under (platform, campaign type, market, attribution setting, date)?
 - If the result is applied to another market, campaign or spend level, is that stated as an assumption?
+- For a brand lift study, are response rates similar in both groups, and are the answers weighted for non-response?
 :::
 
 ## Further reading
 
 - *Google's Measurement Playbook*. The vendor view of how lift studies, MMM and attribution fit together.
 - *Calibration with experiments* (Juan Orduz). How lift results enter a Bayesian MMM, previewing Part III.
+- *Ghost Ads* (Johnson, Lewis and Nubbemeyer). The paper that introduced the method.
+- *To Catch an Uplift* (Netflix Technology Blog). How one platform runs ghost ads in a live auction, checks its splits and weights its surveys.
 
 Full links are in Appendix \@ref(resources).

@@ -110,6 +110,20 @@ The only fully causal evidence for brand effects comes from experiments with lon
 
 MMMs can include long-term components (slowly decaying adstock on brand activity, or a time-varying base that responds to brand spend), but these are among the hardest things for an MMM to identify. Treat them as hypotheses to test, not results.
 
+### If you model the long term anyway
+
+The tempting shortcut is a second, slowly decaying adstock on brand spend. A slow adstock is a smooth, drifting curve, and so is the trend in sales, so the two will fit each other whether or not brand spend caused anything. It is the same trap as the level correlations in the share-of-search example. O'Sullivan (2026) regressed pairs of unrelated five-year weekly random walks on each other 1,000 times and found a "significant" slope in 84% of them.
+
+A sounder approach has two steps (Cain, 2022). First, a short-term model separates the immediate response to marketing from **base sales**, which are allowed to move over time. Then base sales are modeled together with brand-tracker metrics such as awareness and consideration. If the series share a long-run relationship (they are *cointegrated*), the model can estimate how much a lift in awareness shifts base sales. If they do not, the tracker metric is no evidence of brand building. Vector error correction models (VECM) work this way. A Bayesian variant (VARX) fits both steps as one model, so the uncertainty in base sales is carried through.
+
+Three things decide whether this is worth trying:
+
+- **History.** In O'Sullivan's simulations, the standard test found the long-run relationships about 85% of the time with five years of weekly data, and at most two-fifths of the time with three.
+- **How long lifts last.** A plain VECM assumes that every lift is permanent. In simulated cases where lifts faded, it overstated the five-year return by a factor of two to six. Ask for the version that lets lifts fade, and state the horizon next to any long-term ROI.
+- **What moved brand spend.** If brand budgets follow sales, or if price and distribution changes are missing from the model, their effects are read as brand.
+
+Report the result as a range with its assumptions, and use a long geo test to check it where one is possible.
+
 ## Checklist
 
 ::: {.checklist}
@@ -119,11 +133,16 @@ MMMs can include long-term components (slowly decaying adstock on brand activity
 - Are penetration and new-customer metrics tracked alongside loyalty metrics?
 - Do performance experiments also record halo outcomes (branded search, direct, organic)?
 - Are brand effects judged on windows long enough for them to appear?
+- Does any modeled long-term effect rest on more than a slow adstock, with its horizon and its fading assumption stated?
 :::
 
 ## Further reading
 
 - *Share of search reporting* (We Discover)
 - *Google's Brand Measurement Playbook*.
+- *Modelling short- and long-term marketing effects in the consumer purchase journey* (Cain). The two-step approach, applied to a consumer electronics maker.
+- *Bayesian VECM for long-term brand effects* (O'Sullivan). An explanation with stress tests, and a Python package.
+- *Long-term brand effects with brand metrics* (PyMC-Marketing). A worked notebook of the one-model version.
+- *Using R for Introductory Econometrics* (Heiss), also in Python and Julia. Free; its chapter on advanced time series covers spurious regression and cointegration with code.
 
 Full links are in Appendix \@ref(resources).
