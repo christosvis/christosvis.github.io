@@ -280,6 +280,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="8.3" data-path="lift.html"><a href="/practical-marketing-science-book/lift#worked-example-from-a-study-readout-to-usable-numbers"><i class="fa fa-check"></i><b>8.3</b> Worked example: from a study readout to usable numbers</a>
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="lift.html"><a href="/practical-marketing-science-book/lift#intent-to-treat-versus-reached-users"><i class="fa fa-check"></i><b>8.3.1</b> Intent-to-treat versus reached users</a></li>
+<li class="chapter" data-level="8.3.2" data-path="lift.html"><a href="/practical-marketing-science-book/lift#check-the-split-before-the-result"><i class="fa fa-check"></i><b>8.3.2</b> Check the split before the result</a></li>
 </ul></li>
 <li class="chapter" data-level="8.4" data-path="lift.html"><a href="/practical-marketing-science-book/lift#sizing-the-holdout"><i class="fa fa-check"></i><b>8.4</b> Sizing the holdout</a></li>
 <li class="chapter" data-level="8.5" data-path="lift.html"><a href="/practical-marketing-science-book/lift#using-a-lift-study"><i class="fa fa-check"></i><b>8.5</b> Using a lift study</a></li>
@@ -330,8 +331,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="12.4" data-path="curves.html"><a href="/practical-marketing-science-book/curves#optimizing-the-allocation"><i class="fa fa-check"></i><b>12.4</b> Optimizing the allocation</a></li>
 <li class="chapter" data-level="12.5" data-path="curves.html"><a href="/practical-marketing-science-book/curves#setting-the-total-budget"><i class="fa fa-check"></i><b>12.5</b> Setting the total budget</a></li>
 <li class="chapter" data-level="12.6" data-path="curves.html"><a href="/practical-marketing-science-book/curves#turning-a-recommendation-into-a-test"><i class="fa fa-check"></i><b>12.6</b> Turning a recommendation into a test</a></li>
-<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.7</b> Checklist</a></li>
-<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.8</b> Further reading</a></li>
+<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#keeping-the-model-learning"><i class="fa fa-check"></i><b>12.7</b> Keeping the model learning</a></li>
+<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.8</b> Checklist</a></li>
+<li class="chapter" data-level="12.9" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.9</b> Further reading</a></li>
 </ul></li>
 <li class="chapter" data-level="13" data-path="attribution.html"><a href="/practical-marketing-science-book/attribution"><i class="fa fa-check"></i><b>13</b> Attribution and its limits</a>
 <ul>
@@ -401,7 +403,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="18.2.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#worked-example-finding-a-lead-that-is-really-there"><i class="fa fa-check"></i><b>18.2.1</b> Worked example: finding a lead that is really there</a></li>
 </ul></li>
 <li class="chapter" data-level="18.3" data-path="brand.html"><a href="/practical-marketing-science-book/brand#what-brand-growth-looks-like-double-jeopardy"><i class="fa fa-check"></i><b>18.3</b> What brand growth looks like: double jeopardy</a></li>
-<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a></li>
+<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a>
+<ul>
+<li class="chapter" data-level="18.4.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#if-you-model-the-long-term-anyway"><i class="fa fa-check"></i><b>18.4.1</b> If you model the long term anyway</a></li>
+</ul></li>
 <li class="chapter" data-level="18.5" data-path="brand.html"><a href="/practical-marketing-science-book/brand#checklist-17"><i class="fa fa-check"></i><b>18.5</b> Checklist</a></li>
 <li class="chapter" data-level="18.6" data-path="brand.html"><a href="/practical-marketing-science-book/brand#further-reading-17"><i class="fa fa-check"></i><b>18.6</b> Further reading</a></li>
 </ul></li>
@@ -613,6 +618,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li>Is the geo unit the smallest one at which media and outcomes can both be separated, with spillover considered?</li>
 <li>Was assignment randomized (ideally stratified), and is the method fixed in advance?</li>
+<li>Was the estimator chosen on pre-period data, and do its intervals hold up in placebo windows?</li>
 <li>Does a pre-test power analysis on historical data give an MDE worth testing for?</li>
 <li>Is the treatment type (go-dark, heavy-up, scale-back) matched to the decision (average versus marginal return)?</li>
 <li>Is delivery verified by region, so that the treatment actually happened as designed?</li>
@@ -639,11 +645,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li>Is the outcome the platform’s tracked conversion or your system-of-record conversion?</li>
 <li>Is the result intent-to-treat or per reached user, and does any comparison mix the two?</li>
+<li>If the result is per reached user, how were comparable holdout users identified (placebo ads, simulated or live ghost ads)?</li>
+<li>Do the group sizes match the planned split?</li>
 <li>How many conversions were in the holdout, and what MDE did the design have?</li>
 <li>Which confidence or credibility level is reported?</li>
 <li>Did budget, bidding or creative change during the study?</li>
 <li>Is the incrementality factor computed with its interval and stored with the conditions it was measured under (platform, campaign type, market, attribution setting, date)?</li>
 <li>If the result is applied to another market, campaign or spend level, is that stated as an assumption?</li>
+<li>For a brand lift study, are response rates similar in both groups, and are the answers weighted for non-response?</li>
 </ul>
 </div>
 <div id="marketing-mix-modeling-end-to-end" class="section level2 unnumbered hasAnchor">
@@ -691,6 +700,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>Are optimizer bounds kept within the historically observed spend range?</li>
 <li>Is the expected gain reported with its uncertainty and the probability of a loss?</li>
 <li>Is the recommendation implemented as a measurable step (heavy-up or scale-back test) rather than all at once?</li>
+<li>Does spend still vary enough for the model to keep learning, and are interval widths tracked across refits?</li>
 </ul>
 </div>
 <div id="attribution-and-its-limits" class="section level2 unnumbered hasAnchor">
@@ -761,6 +771,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li>Are penetration and new-customer metrics tracked alongside loyalty metrics?</li>
 <li>Do performance experiments also record halo outcomes (branded search, direct, organic)?</li>
 <li>Are brand effects judged on windows long enough for them to appear?</li>
+<li>Does any modeled long-term effect rest on more than a slow adstock, with its horizon and its fading assumption stated?</li>
 </ul>
 </div>
 <div id="pricing-research-and-elasticities" class="section level2 unnumbered hasAnchor">

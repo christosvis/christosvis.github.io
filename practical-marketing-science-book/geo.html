@@ -280,6 +280,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="8.3" data-path="lift.html"><a href="/practical-marketing-science-book/lift#worked-example-from-a-study-readout-to-usable-numbers"><i class="fa fa-check"></i><b>8.3</b> Worked example: from a study readout to usable numbers</a>
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="lift.html"><a href="/practical-marketing-science-book/lift#intent-to-treat-versus-reached-users"><i class="fa fa-check"></i><b>8.3.1</b> Intent-to-treat versus reached users</a></li>
+<li class="chapter" data-level="8.3.2" data-path="lift.html"><a href="/practical-marketing-science-book/lift#check-the-split-before-the-result"><i class="fa fa-check"></i><b>8.3.2</b> Check the split before the result</a></li>
 </ul></li>
 <li class="chapter" data-level="8.4" data-path="lift.html"><a href="/practical-marketing-science-book/lift#sizing-the-holdout"><i class="fa fa-check"></i><b>8.4</b> Sizing the holdout</a></li>
 <li class="chapter" data-level="8.5" data-path="lift.html"><a href="/practical-marketing-science-book/lift#using-a-lift-study"><i class="fa fa-check"></i><b>8.5</b> Using a lift study</a></li>
@@ -330,8 +331,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="12.4" data-path="curves.html"><a href="/practical-marketing-science-book/curves#optimizing-the-allocation"><i class="fa fa-check"></i><b>12.4</b> Optimizing the allocation</a></li>
 <li class="chapter" data-level="12.5" data-path="curves.html"><a href="/practical-marketing-science-book/curves#setting-the-total-budget"><i class="fa fa-check"></i><b>12.5</b> Setting the total budget</a></li>
 <li class="chapter" data-level="12.6" data-path="curves.html"><a href="/practical-marketing-science-book/curves#turning-a-recommendation-into-a-test"><i class="fa fa-check"></i><b>12.6</b> Turning a recommendation into a test</a></li>
-<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.7</b> Checklist</a></li>
-<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.8</b> Further reading</a></li>
+<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#keeping-the-model-learning"><i class="fa fa-check"></i><b>12.7</b> Keeping the model learning</a></li>
+<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.8</b> Checklist</a></li>
+<li class="chapter" data-level="12.9" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.9</b> Further reading</a></li>
 </ul></li>
 <li class="chapter" data-level="13" data-path="attribution.html"><a href="/practical-marketing-science-book/attribution"><i class="fa fa-check"></i><b>13</b> Attribution and its limits</a>
 <ul>
@@ -401,7 +403,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="18.2.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#worked-example-finding-a-lead-that-is-really-there"><i class="fa fa-check"></i><b>18.2.1</b> Worked example: finding a lead that is really there</a></li>
 </ul></li>
 <li class="chapter" data-level="18.3" data-path="brand.html"><a href="/practical-marketing-science-book/brand#what-brand-growth-looks-like-double-jeopardy"><i class="fa fa-check"></i><b>18.3</b> What brand growth looks like: double jeopardy</a></li>
-<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a></li>
+<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a>
+<ul>
+<li class="chapter" data-level="18.4.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#if-you-model-the-long-term-anyway"><i class="fa fa-check"></i><b>18.4.1</b> If you model the long term anyway</a></li>
+</ul></li>
 <li class="chapter" data-level="18.5" data-path="brand.html"><a href="/practical-marketing-science-book/brand#checklist-17"><i class="fa fa-check"></i><b>18.5</b> Checklist</a></li>
 <li class="chapter" data-level="18.6" data-path="brand.html"><a href="/practical-marketing-science-book/brand#further-reading-17"><i class="fa fa-check"></i><b>18.6</b> Further reading</a></li>
 </ul></li>
@@ -721,11 +726,13 @@ Figure 6.2: Power of the design by true lift, from the placebo distribution. The
 <h2><span class="header-section-number">6.4</span> Analysis methods in practice<a href="/practical-marketing-science-book/geo#analysis-methods-in-practice" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ul>
 <li><strong>Difference-in-differences ratio</strong>: the treated regions’ post/pre ratio divided by the controls’ post/pre ratio. Transparent, but sensitive to regions drifting apart.</li>
-<li><strong>Synthetic control</strong>, as above, and its augmented variants (GeoLift uses an augmented synthetic control with a ridge correction for imperfect pre-period fit).</li>
+<li><strong>Synthetic control</strong>, as above, and its augmented variants, which add a ridge correction for imperfect pre-period fit (the original R GeoLift, now continued as causewise, works this way).</li>
+<li><strong>Synthetic difference-in-differences</strong>: weights the control regions as synthetic control does, weights the pre-period days as well, and then takes a difference-in-differences on the weighted data. Treated and control regions may sit at different levels, as long as the weighted controls move in parallel with the treated regions. Meta’s Python GeoLift adds the ridge correction to it and uses the result by default when two or more regions are treated.</li>
 <li><strong>Time-based regression</strong> (Google’s GeoexperimentsResearch): regress the treated aggregate on the control aggregate in the pre-period and predict forward.</li>
 <li><strong>Trimmed match</strong> (Google): a robust estimator for paired designs that trims the most extreme pairs, useful when a few regions behave very differently.</li>
 </ul>
 <p>With a good design, these methods usually agree within their uncertainty. When they disagree sharply, check the pre-period fit and look for a region with an unusual event during the test.</p>
+<p>Choose the estimator before looking at the test period, not after. A fair way is to hold out stretches of the pre-period, predict them with each candidate, and keep the one with the smallest error. Check the intervals the same way: run the whole procedure on pre-period windows where nothing happened, and count how often the 95% interval contains zero. If it is clearly less than 95% of the time, the intervals are too narrow. In Meta’s published simulations, intervals from plain and augmented synthetic control covered the truth about five percentage points less often than they claimed.</p>
 <div class="pitfall">
 <p>Reading the test while it is running and extending it “until it becomes significant”. The peeking problem from Chapter <a href="/practical-marketing-science-book/abtests#abtests">5</a> applies to geo tests too, and with few units it is worse. Fix the duration from the power analysis.</p>
 </div>
@@ -746,6 +753,7 @@ Figure 6.2: Power of the design by true lift, from the placebo distribution. The
 <ul>
 <li>Is the geo unit the smallest one at which media and outcomes can both be separated, with spillover considered?</li>
 <li>Was assignment randomized (ideally stratified), and is the method fixed in advance?</li>
+<li>Was the estimator chosen on pre-period data, and do its intervals hold up in placebo windows?</li>
 <li>Does a pre-test power analysis on historical data give an MDE worth testing for?</li>
 <li>Is the treatment type (go-dark, heavy-up, scale-back) matched to the decision (average versus marginal return)?</li>
 <li>Is delivery verified by region, so that the treatment actually happened as designed?</li>
@@ -757,7 +765,9 @@ Figure 6.2: Power of the design by true lift, from the placebo distribution. The
 <div id="further-reading-5" class="section level2 hasAnchor" number="6.7">
 <h2><span class="header-section-number">6.7</span> Further reading<a href="/practical-marketing-science-book/geo#further-reading-5" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ul>
-<li><em>GeoLift</em> (Meta) documentation, walkthrough and the <em>Inverse GeoLift</em> post. The most complete open-source geo testing workflow, in R.</li>
+<li><em>GeoLift</em> (Meta) documentation. Meta’s geo testing package, rewritten in Python in 2026: test design, power, synthetic difference-in-differences and open benchmarks.</li>
+<li><em>causewise</em>. The maintained continuation of the original GeoLift for R, by its creator, including the walkthrough. Existing GeoLift scripts run with only the library name changed.</li>
+<li><em>Synthetic Difference in Differences</em> (Arkhangelsky and co-authors). The paper behind the method.</li>
 <li><em>Commuting Zones</em> (Meta). Geographic units designed to reduce spillover.</li>
 <li>Google’s <em>matched_markets</em> (with design and post-analysis notebooks), <em>trimmed_match</em> and <em>GeoexperimentsResearch</em> (time-based regression).</li>
 <li><em>tidysynth</em> (R) and <em>pysyncon</em>, <em>mlsynth</em> (Python) for synthetic control.</li>

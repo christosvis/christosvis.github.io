@@ -280,6 +280,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="8.3" data-path="lift.html"><a href="/practical-marketing-science-book/lift#worked-example-from-a-study-readout-to-usable-numbers"><i class="fa fa-check"></i><b>8.3</b> Worked example: from a study readout to usable numbers</a>
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="lift.html"><a href="/practical-marketing-science-book/lift#intent-to-treat-versus-reached-users"><i class="fa fa-check"></i><b>8.3.1</b> Intent-to-treat versus reached users</a></li>
+<li class="chapter" data-level="8.3.2" data-path="lift.html"><a href="/practical-marketing-science-book/lift#check-the-split-before-the-result"><i class="fa fa-check"></i><b>8.3.2</b> Check the split before the result</a></li>
 </ul></li>
 <li class="chapter" data-level="8.4" data-path="lift.html"><a href="/practical-marketing-science-book/lift#sizing-the-holdout"><i class="fa fa-check"></i><b>8.4</b> Sizing the holdout</a></li>
 <li class="chapter" data-level="8.5" data-path="lift.html"><a href="/practical-marketing-science-book/lift#using-a-lift-study"><i class="fa fa-check"></i><b>8.5</b> Using a lift study</a></li>
@@ -330,8 +331,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="12.4" data-path="curves.html"><a href="/practical-marketing-science-book/curves#optimizing-the-allocation"><i class="fa fa-check"></i><b>12.4</b> Optimizing the allocation</a></li>
 <li class="chapter" data-level="12.5" data-path="curves.html"><a href="/practical-marketing-science-book/curves#setting-the-total-budget"><i class="fa fa-check"></i><b>12.5</b> Setting the total budget</a></li>
 <li class="chapter" data-level="12.6" data-path="curves.html"><a href="/practical-marketing-science-book/curves#turning-a-recommendation-into-a-test"><i class="fa fa-check"></i><b>12.6</b> Turning a recommendation into a test</a></li>
-<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.7</b> Checklist</a></li>
-<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.8</b> Further reading</a></li>
+<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#keeping-the-model-learning"><i class="fa fa-check"></i><b>12.7</b> Keeping the model learning</a></li>
+<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.8</b> Checklist</a></li>
+<li class="chapter" data-level="12.9" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.9</b> Further reading</a></li>
 </ul></li>
 <li class="chapter" data-level="13" data-path="attribution.html"><a href="/practical-marketing-science-book/attribution"><i class="fa fa-check"></i><b>13</b> Attribution and its limits</a>
 <ul>
@@ -401,7 +403,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="18.2.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#worked-example-finding-a-lead-that-is-really-there"><i class="fa fa-check"></i><b>18.2.1</b> Worked example: finding a lead that is really there</a></li>
 </ul></li>
 <li class="chapter" data-level="18.3" data-path="brand.html"><a href="/practical-marketing-science-book/brand#what-brand-growth-looks-like-double-jeopardy"><i class="fa fa-check"></i><b>18.3</b> What brand growth looks like: double jeopardy</a></li>
-<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a></li>
+<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a>
+<ul>
+<li class="chapter" data-level="18.4.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#if-you-model-the-long-term-anyway"><i class="fa fa-check"></i><b>18.4.1</b> If you model the long term anyway</a></li>
+</ul></li>
 <li class="chapter" data-level="18.5" data-path="brand.html"><a href="/practical-marketing-science-book/brand#checklist-17"><i class="fa fa-check"></i><b>18.5</b> Checklist</a></li>
 <li class="chapter" data-level="18.6" data-path="brand.html"><a href="/practical-marketing-science-book/brand#further-reading-17"><i class="fa fa-check"></i><b>18.6</b> Further reading</a></li>
 </ul></li>
@@ -647,6 +652,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h3><span class="header-section-number">8.3.1</span> Intent-to-treat versus reached users<a href="/practical-marketing-science-book/lift#intent-to-treat-versus-reached-users" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The calculation above compares everyone randomized to the test group with everyone in the holdout, including test-group users who never actually saw an ad. That is the <strong>intent-to-treat</strong> effect, and it is what matters for budgeting, because it answers “what did running this campaign do?”.</p>
 <p>Some studies instead report the effect per <strong>reached</strong> user, comparing exposed users with holdout users who would have been exposed. If only 45% of the test group was reached, and unreached users were unaffected, the effect per reached user is the intent-to-treat effect divided by 0.45. Both numbers are legitimate. Mixing them up overstates or understates the effect by a factor of two or more, so check which one the report gives before comparing studies.</p>
+<p>The per-reached number is only as good as the platform’s way of finding the holdout users who <em>would have been</em> exposed. Comparing exposed test users with the whole holdout does not work: the people an ad reaches are more active and better targeted than the average eligible user, so they convert more even if the ad does nothing. Platforms solve this in one of three ways:</p>
+<ul>
+<li><strong>Placebo ads.</strong> The holdout sees an unrelated ad in the same slot. The comparison is clean, but someone pays for the placebo, and the placebo is itself an exposure.</li>
+<li><strong>Simulated ghost ads.</strong> The platform estimates afterwards which holdout users would have been served. This costs nothing in media, but the result depends on the simulation being right.</li>
+<li><strong>Ghost ads in the live auction.</strong> The study ad takes part in the auction for holdout users too. When it wins, it is withheld, the runner-up is shown, and a “ghost impression” is logged. Both groups then have exposure records created by the same process.</li>
+</ul>
+<p>Ask which one your platform uses. If the answer is none of them, use the intent-to-treat result only.</p>
+</div>
+<div id="check-the-split-before-the-result" class="section level3 hasAnchor" number="8.3.2">
+<h3><span class="header-section-number">8.3.2</span> Check the split before the result<a href="/practical-marketing-science-book/lift#check-the-split-before-the-result" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Compare the test and holdout sizes with the split that was planned, exactly as in an A/B test (Chapter <a href="/practical-marketing-science-book/abtests#abtests">5</a>). In the example above, a 10% holdout of 2.2 million users should contain close to 200,000 people. A sample ratio mismatch means that something other than chance decided who was counted, and no analysis afterwards reliably repairs that. For a per-reached result, run the same check on exposed users against ghost-exposed users. If the platform does not report group sizes, ask for them.</p>
 </div>
 </div>
 <div id="sizing-the-holdout" class="section level2 hasAnchor" number="8.4">
@@ -682,6 +698,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="brand-lift-studies" class="section level2 hasAnchor" number="8.6">
 <h2><span class="header-section-number">8.6</span> Brand lift studies<a href="/practical-marketing-science-book/lift#brand-lift-studies" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Brand lift studies survey users in exposed and holdout groups about ad recall, awareness, consideration or intent. They measure stated attitudes, not behavior, and typically have small response samples, so their intervals are wide. They are useful for comparing creative or formats on upper-funnel goals, and as a sanity check that a brand campaign registers at all. They are not evidence of incremental conversions or revenue; for that, use conversion lift or geo tests on business outcomes.</p>
+<p>They also have a problem that conversion studies do not: most people ignore the survey. If the ad changes who answers, for example because people who noticed the brand are more willing to respond, the two groups of respondents are no longer comparable even though the original groups were. Ask for the response rate in each group, and whether answers are weighted to represent everyone who was exposed. Weighting helps, but only for characteristics the platform can observe.</p>
 </div>
 <div id="checklist-7" class="section level2 hasAnchor" number="8.7">
 <h2><span class="header-section-number">8.7</span> Checklist<a href="/practical-marketing-science-book/lift#checklist-7" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -689,11 +706,14 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li>Is the outcome the platform’s tracked conversion or your system-of-record conversion?</li>
 <li>Is the result intent-to-treat or per reached user, and does any comparison mix the two?</li>
+<li>If the result is per reached user, how were comparable holdout users identified (placebo ads, simulated or live ghost ads)?</li>
+<li>Do the group sizes match the planned split?</li>
 <li>How many conversions were in the holdout, and what MDE did the design have?</li>
 <li>Which confidence or credibility level is reported?</li>
 <li>Did budget, bidding or creative change during the study?</li>
 <li>Is the incrementality factor computed with its interval and stored with the conditions it was measured under (platform, campaign type, market, attribution setting, date)?</li>
 <li>If the result is applied to another market, campaign or spend level, is that stated as an assumption?</li>
+<li>For a brand lift study, are response rates similar in both groups, and are the answers weighted for non-response?</li>
 </ul>
 </div>
 </div>
@@ -702,6 +722,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <ul>
 <li><em>Google’s Measurement Playbook</em>. The vendor view of how lift studies, MMM and attribution fit together.</li>
 <li><em>Calibration with experiments</em> (Juan Orduz). How lift results enter a Bayesian MMM, previewing Part III.</li>
+<li><em>Ghost Ads</em> (Johnson, Lewis and Nubbemeyer). The paper that introduced the method.</li>
+<li><em>To Catch an Uplift</em> (Netflix Technology Blog). How one platform runs ghost ads in a live auction, checks its splits and weights its surveys.</li>
 </ul>
 <p>Full links are in Appendix <a href="/practical-marketing-science-book/resources#resources">A</a>.</p>
 

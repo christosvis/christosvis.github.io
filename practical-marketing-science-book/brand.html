@@ -280,6 +280,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="8.3" data-path="lift.html"><a href="/practical-marketing-science-book/lift#worked-example-from-a-study-readout-to-usable-numbers"><i class="fa fa-check"></i><b>8.3</b> Worked example: from a study readout to usable numbers</a>
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="lift.html"><a href="/practical-marketing-science-book/lift#intent-to-treat-versus-reached-users"><i class="fa fa-check"></i><b>8.3.1</b> Intent-to-treat versus reached users</a></li>
+<li class="chapter" data-level="8.3.2" data-path="lift.html"><a href="/practical-marketing-science-book/lift#check-the-split-before-the-result"><i class="fa fa-check"></i><b>8.3.2</b> Check the split before the result</a></li>
 </ul></li>
 <li class="chapter" data-level="8.4" data-path="lift.html"><a href="/practical-marketing-science-book/lift#sizing-the-holdout"><i class="fa fa-check"></i><b>8.4</b> Sizing the holdout</a></li>
 <li class="chapter" data-level="8.5" data-path="lift.html"><a href="/practical-marketing-science-book/lift#using-a-lift-study"><i class="fa fa-check"></i><b>8.5</b> Using a lift study</a></li>
@@ -330,8 +331,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="12.4" data-path="curves.html"><a href="/practical-marketing-science-book/curves#optimizing-the-allocation"><i class="fa fa-check"></i><b>12.4</b> Optimizing the allocation</a></li>
 <li class="chapter" data-level="12.5" data-path="curves.html"><a href="/practical-marketing-science-book/curves#setting-the-total-budget"><i class="fa fa-check"></i><b>12.5</b> Setting the total budget</a></li>
 <li class="chapter" data-level="12.6" data-path="curves.html"><a href="/practical-marketing-science-book/curves#turning-a-recommendation-into-a-test"><i class="fa fa-check"></i><b>12.6</b> Turning a recommendation into a test</a></li>
-<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.7</b> Checklist</a></li>
-<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.8</b> Further reading</a></li>
+<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#keeping-the-model-learning"><i class="fa fa-check"></i><b>12.7</b> Keeping the model learning</a></li>
+<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.8</b> Checklist</a></li>
+<li class="chapter" data-level="12.9" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.9</b> Further reading</a></li>
 </ul></li>
 <li class="chapter" data-level="13" data-path="attribution.html"><a href="/practical-marketing-science-book/attribution"><i class="fa fa-check"></i><b>13</b> Attribution and its limits</a>
 <ul>
@@ -401,7 +403,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="18.2.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#worked-example-finding-a-lead-that-is-really-there"><i class="fa fa-check"></i><b>18.2.1</b> Worked example: finding a lead that is really there</a></li>
 </ul></li>
 <li class="chapter" data-level="18.3" data-path="brand.html"><a href="/practical-marketing-science-book/brand#what-brand-growth-looks-like-double-jeopardy"><i class="fa fa-check"></i><b>18.3</b> What brand growth looks like: double jeopardy</a></li>
-<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a></li>
+<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a>
+<ul>
+<li class="chapter" data-level="18.4.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#if-you-model-the-long-term-anyway"><i class="fa fa-check"></i><b>18.4.1</b> If you model the long term anyway</a></li>
+</ul></li>
 <li class="chapter" data-level="18.5" data-path="brand.html"><a href="/practical-marketing-science-book/brand#checklist-17"><i class="fa fa-check"></i><b>18.5</b> Checklist</a></li>
 <li class="chapter" data-level="18.6" data-path="brand.html"><a href="/practical-marketing-science-book/brand#further-reading-17"><i class="fa fa-check"></i><b>18.6</b> Further reading</a></li>
 </ul></li>
@@ -678,6 +683,18 @@ Figure 18.1: Cross-correlation between share of search and market share at diffe
 <li><strong>Halo checks in performance tests</strong>: when testing a performance channel, also measure branded search, direct and organic traffic in test and control. A channel that looks weak on its own conversions may be lifting the others.</li>
 </ul>
 <p>MMMs can include long-term components (slowly decaying adstock on brand activity, or a time-varying base that responds to brand spend), but these are among the hardest things for an MMM to identify. Treat them as hypotheses to test, not results.</p>
+<div id="if-you-model-the-long-term-anyway" class="section level3 hasAnchor" number="18.4.1">
+<h3><span class="header-section-number">18.4.1</span> If you model the long term anyway<a href="/practical-marketing-science-book/brand#if-you-model-the-long-term-anyway" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The tempting shortcut is a second, slowly decaying adstock on brand spend. A slow adstock is a smooth, drifting curve, and so is the trend in sales, so the two will fit each other whether or not brand spend caused anything. It is the same trap as the level correlations in the share-of-search example. O’Sullivan (2026) regressed pairs of unrelated five-year weekly random walks on each other 1,000 times and found a “significant” slope in 84% of them.</p>
+<p>A sounder approach has two steps (Cain, 2022). First, a short-term model separates the immediate response to marketing from <strong>base sales</strong>, which are allowed to move over time. Then base sales are modeled together with brand-tracker metrics such as awareness and consideration. If the series share a long-run relationship (they are <em>cointegrated</em>), the model can estimate how much a lift in awareness shifts base sales. If they do not, the tracker metric is no evidence of brand building. Vector error correction models (VECM) work this way. A Bayesian variant (VARX) fits both steps as one model, so the uncertainty in base sales is carried through.</p>
+<p>Three things decide whether this is worth trying:</p>
+<ul>
+<li><strong>History.</strong> In O’Sullivan’s simulations, the standard test found the long-run relationships about 85% of the time with five years of weekly data, and at most two-fifths of the time with three.</li>
+<li><strong>How long lifts last.</strong> A plain VECM assumes that every lift is permanent. In simulated cases where lifts faded, it overstated the five-year return by a factor of two to six. Ask for the version that lets lifts fade, and state the horizon next to any long-term ROI.</li>
+<li><strong>What moved brand spend.</strong> If brand budgets follow sales, or if price and distribution changes are missing from the model, their effects are read as brand.</li>
+</ul>
+<p>Report the result as a range with its assumptions, and use a long geo test to check it where one is possible.</p>
+</div>
 </div>
 <div id="checklist-17" class="section level2 hasAnchor" number="18.5">
 <h2><span class="header-section-number">18.5</span> Checklist<a href="/practical-marketing-science-book/brand#checklist-17" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -689,14 +706,20 @@ Figure 18.1: Cross-correlation between share of search and market share at diffe
 <li>Are penetration and new-customer metrics tracked alongside loyalty metrics?</li>
 <li>Do performance experiments also record halo outcomes (branded search, direct, organic)?</li>
 <li>Are brand effects judged on windows long enough for them to appear?</li>
+<li>Does any modeled long-term effect rest on more than a slow adstock, with its horizon and its fading assumption stated?</li>
 </ul>
 </div>
 </div>
 <div id="further-reading-17" class="section level2 hasAnchor" number="18.6">
 <h2><span class="header-section-number">18.6</span> Further reading<a href="/practical-marketing-science-book/brand#further-reading-17" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ul>
-<li><em>Share of search reporting</em> (We Discover) </li>
+<li><em>Share of search reporting</em> (We Discover)</li>
 <li><em>Google’s Brand Measurement Playbook</em>.</li>
+<li><em>Modelling short- and long-term marketing effects in the consumer purchase journey</em> (Cain). The two-step approach, applied to a consumer electronics maker.</li>
+<li><em>Bayesian VECM for long-term brand effects</em> (O’Sullivan). An explanation with stress tests, and a Python package.</li>
+<li><em>Long-term brand effects with brand metrics</em> (PyMC-Marketing). A worked notebook of the one-model version.</li>
+<li><em>Using R for Introductory Econometrics</em> (Heiss), also in Python and Julia. Free; its chapter on advanced time series covers spurious regression and cointegration with code.</li>
+</ul>
 <p>Full links are in Appendix <a href="/practical-marketing-science-book/resources#resources">A</a>.</p>
 
 </div>

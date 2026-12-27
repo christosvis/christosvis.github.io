@@ -26,7 +26,8 @@ repo root, which adds the analytics, icons, SEO tags, author bar and clean links
 
 - Refitting the Bayesian models changes some numbers slightly in Chapters 10 to
   12 (for example a search ROI of 6.52 instead of 6.54), because sampling
-  depends on library versions. A few interval ends in Chapters 6 and 7 move too.
+  depends on library versions. A few interval ends in Chapter 6 move too, and those in
+  Chapter 7 change on every build because that simulation is not seeded.
   Numbers inside sentences in Chapters 10 and 12 update themselves; numbers
   typed into the text do not, so reread those chapters after a full republish.
 - `92-checklists.Rmd` repeats each chapter's checklist. Change both.
