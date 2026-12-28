@@ -1,0 +1,135 @@
+# Segmentation {#segmentation}
+
+::: {.decision}
+How to group customers so that the groups lead to different, measurable actions (different messages, offers, channels or service levels), and how to tell a useful segmentation from a merely tidy one.
+:::
+
+## What a segmentation is for
+
+A segmentation is useful when three things hold: customers in different segments **respond differently** to something you can do, the segments are **stable** enough to act on for months rather than days, and you can **identify** each customer's segment from data you actually have at the moment of acting. A segmentation that fails any of these is a description, not a tool.
+
+Two broad approaches exist, and most good segmentations combine them.
+
+- **Managerial (rule-based) segments** are defined by business logic: plan, tenure band, size, activity level, RFM scores. They are transparent, stable and easy to operationalize.
+- **Statistical segments** come from clustering on behavioral or attitudinal data. They can find structure nobody thought to look for, but they are sensitive to choices that look technical and are not.
+
+## Worked example: a customer base with four true segments
+
+We simulate 5,000 business customers drawn from four groups with different behavior: many small, low-volume **micro** businesses; **growing** businesses with more transactions and products; a smaller group of **established** high-volume customers; and **dormant** customers who have stopped transacting. In real data the true groups are unknown; here they let us check what each method recovers.
+
+```{python segmentation-1}
+import numpy as np, pandas as pd, warnings
+warnings.filterwarnings("ignore")
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import adjusted_rand_score, silhouette_score
+
+rng = np.random.default_rng(17)
+specs = {   # n, transactions/month, value per transaction (EUR), tenure (months), products
+    "micro": (2000, 8, 60, 6, 1.3), "growing": (1500, 40, 250, 14, 2.5),
+    "established": (700, 120, 900, 40, 3.8), "dormant": (800, 1, 150, 24, 1.5)}
+parts = []
+for seg, (n, tx, val, ten, prod) in specs.items():
+    t = rng.poisson(tx * rng.lognormal(0, 0.35, n))
+    parts.append(pd.DataFrame({
+        "true_segment": seg, "tx_month": t, "volume_month": t * val * rng.lognormal(0, 0.45, n),
+        "tenure": np.clip(rng.normal(ten, ten * 0.35, n), 1, None).round(),
+        "products": np.clip(rng.poisson(prod, n), 1, 6),
+        "days_since_tx": np.where(seg == "dormant", rng.integers(40, 180, n), rng.integers(0, 20, n))}))
+cust = pd.concat(parts, ignore_index=True)
+FEATS = ["tx_month", "volume_month", "tenure", "products", "days_since_tx"]
+print(cust.groupby("true_segment")[FEATS].median().round(0).to_string())
+```
+
+## RFM: the managerial baseline
+
+RFM scores each customer on **recency** (time since last activity), **frequency** (how often they transact) and **monetary** value, usually in quintiles, and combines the scores into named groups. It takes an hour to build, everyone understands it, and it maps directly onto actions: reactivate the lapsed, protect the valuable, grow the frequent-but-small.
+
+```{python segmentation-2}
+q = lambda s, asc=True: pd.qcut(s.rank(method="first", ascending=asc), 5, labels=False) + 1
+cust["R"] = q(cust["days_since_tx"], asc=False)           # 5 = most recent
+cust["F"] = q(cust["tx_month"])
+cust["M"] = q(cust["volume_month"])
+
+def rfm_group(r):
+    if r.R <= 2 and r.F <= 2: return "Lapsed"
+    if r.M == 5 and r.F >= 4: return "Top value"
+    if r.F >= 3: return "Active core"
+    return "Low activity"
+cust["rfm"] = cust.apply(rfm_group, axis=1)
+print(pd.crosstab(cust["rfm"], cust["true_segment"]).to_string())
+```
+
+RFM catches every dormant customer and puts all established ones in its top-value group. Its weaknesses are typical. The lapsed group also contains a few hundred micro businesses that are merely infrequent, because quintile cut-offs are relative: with many low-frequency customers, the bottom quintiles contain active ones too. Fixed business thresholds ("no transaction in 30 days") often work better than quintiles for recency. And it mixes micro and growing businesses, which overlap on transaction-based scores. For many decisions (who to win back, who gets an account manager) that is good enough, and its simplicity is worth a lot.
+
+## Clustering, and the choice that decides everything
+
+K-means is the default clustering method: it groups customers so that each is close to its group's center. "Close" is measured in the units of the features, and that is where most segmentations go wrong.
+
+```{python segmentation-3}
+raw = KMeans(4, n_init=10, random_state=0).fit_predict(cust[FEATS])
+Z = StandardScaler().fit_transform(np.log1p(cust[FEATS]))         # log, then standardize
+scaled = KMeans(4, n_init=10, random_state=0).fit_predict(Z)
+
+print(f"Agreement with true segments (adjusted Rand index; 1 = perfect, 0 = chance):")
+print(f"  raw features:                 {adjusted_rand_score(cust.true_segment, raw):.2f}")
+print(f"  log-transformed, standardized: {adjusted_rand_score(cust.true_segment, scaled):.2f}")
+print("\nRaw-feature clusters versus truth:")
+print(pd.crosstab(cust["true_segment"], raw).to_string())
+```
+
+On raw features, monthly volume (in thousands of euros) dwarfs everything else (products, measured from 1 to 6), so the clustering is really just a split of the established customers by volume, with the other three groups lumped together. After a log transform (volumes are heavily skewed) and standardization, the clusters line up well with the true segments. Feature scaling is not a preprocessing detail; it *is* the definition of similarity, and it should be chosen deliberately: which differences between customers should count as large?
+
+::: {.pitfall}
+Clustering on raw, unscaled features, or on features with heavy skew. The feature with the largest numeric range decides the segmentation, and the result looks like a discovery.
+:::
+
+## How many segments?
+
+Statistical criteria help rule out bad choices, but they do not pick the right number. Two useful diagnostics are the **silhouette score** (how well separated the clusters are) and **stability** (whether fitting on two different bootstrap samples of the data gives the same segments).
+
+```{python segmentation-4}
+rows = []
+for k in range(2, 8):
+    labels = KMeans(k, n_init=10, random_state=0).fit_predict(Z)
+    stab = []
+    for b in range(10):
+        a1 = KMeans(k, n_init=5, random_state=b).fit(Z[rng.integers(0, len(Z), len(Z))]).predict(Z)
+        a2 = KMeans(k, n_init=5, random_state=50 + b).fit(Z[rng.integers(0, len(Z), len(Z))]).predict(Z)
+        stab.append(adjusted_rand_score(a1, a2))
+    rows.append({"k": k, "silhouette": silhouette_score(Z, labels, sample_size=2000, random_state=0),
+                 "bootstrap stability": np.mean(stab),
+                 "agreement with truth": adjusted_rand_score(cust.true_segment, labels)})
+print(pd.DataFrame(rows).set_index("k").round(2).to_string())
+```
+
+The silhouette score prefers three clusters, not the true four, and stability is high for anything from two to five. This is typical. Different numbers of segments are all statistically defensible, and the choice between them is a business decision: how many distinct treatments can the organization actually run, and does splitting a segment lead to a different action? Stability is still worth checking, because a segmentation that changes when the data is resampled will change from one quarter to the next.
+
+## Mixed data
+
+Real customer data mixes numeric features with categorical ones (sector, legal form, country, acquisition channel). Euclidean distance does not handle categories well; one-hot encoding lets a single categorical feature with many levels dominate. **Gower distance** combines a scaled difference for numeric features with a simple match/mismatch for categorical ones, and pairs naturally with hierarchical clustering or k-medoids. For large bases, cluster a sample and assign the rest to the nearest medoid.
+
+## From segments to actions
+
+The test of a segmentation is whether it changes what you do. Three habits keep it honest.
+
+- **Profile segments on what you did not cluster on**: lifetime value, channel mix, support usage, response to past campaigns. Segments that differ only on their input features add little.
+- **Test segment-specific treatments.** If a segment is supposed to respond to a different message, run the experiment that shows it does. Chapter \@ref(churn) showed that predicted risk is a poor guide to who responds; the same holds for segments.
+- **Monitor drift.** Customers move between segments as they grow, lapse or change products. Track the flows, because the movements (micro to growing, growing to dormant) are often more actionable than the segments themselves.
+
+## Checklist
+
+::: {.checklist}
+- Does each segment lead to a different, feasible action, and can a customer's segment be identified when the action happens?
+- Has a simple managerial segmentation (such as RFM) been tried as a baseline?
+- Were features transformed and scaled deliberately, with the choice of what counts as "different" written down?
+- Is the number of segments justified by actionability, with stability checked rather than silhouette alone?
+- Are categorical features handled with an appropriate distance (Gower) rather than raw one-hot encoding?
+- Are segments profiled on outcomes that were not clustering inputs, and are segment-specific treatments tested?
+:::
+
+## Further reading
+
+- *Gower distance* (Rui Vieira).
+
+Full links are in Appendix \@ref(resources).

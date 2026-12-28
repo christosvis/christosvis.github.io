@@ -1,0 +1,276 @@
+# (APPENDIX) Appendix {-}
+
+# Resource library {#resources}
+
+This appendix collects the public resources the further-reading sections draw on, grouped by the part of the book they support. Within each group, links keep the order of the original library. Where a link's own text was just its address, the entry shows the site and path instead. Links to private workspaces (internal Slack, Notion and app sessions) have been removed. Some links point to shared Google Drive or Colab files whose access depends on the owner's sharing settings.
+
+::: {.resources-section}
+## Part I. Foundations
+
+### Measurement Playbook {-}
+
+- [Google's Measurement Playbook](https://www.thinkwithgoogle.com/intl/en-emea/marketing-strategies/data-and-measurement/drive-business-goals-modern-measurement/) (thinkwithgoogle.com)
+
+### Signals {-}
+
+- [How does IDFA deprecation impact ad prices?](https://mobiledevmemo.com/what-happens-to-ad-prices-when-the-idfa-is-deprecated/) (mobiledevmemo.com)
+
+### Causal Inference {-}
+
+- [EconML](https://github.com/py-why/EconML/tree/main)
+- [Causal Impact Google](https://google.github.io/CausalImpact/CausalImpact.html) (google.github.io)
+- [Causal Impact Google presentation](https://www.youtube.com/watch?v=GTgZfCltMm8&t=1646s&ab_channel=BigThingsConference) (youtube.com)
+- [tfp-causalimpact](https://github.com/google/tfp-causalimpact)
+- [SEO Title Tag Optimization at Etsy](https://www.etsy.com/codeascraft/seo-title-tag-optimization/)
+- [pycausalimpact](https://www.jcchouinard.com/pycausalimpact/)
+- [Causal Py](https://causalpy.readthedocs.io/en/latest/) (causalpy.readthedocs.io)
+- [Market Matching](https://cran.r-project.org/web/packages/MarketMatching/vignettes/MarketMatching-Vignette.html) (cran.r-project.org)
+- [Market Matching GitHub](https://github.com/klarsen1/MarketMatching) (github.com)
+- [Causal Inference Mixtape](https://mixtape.scunning.com/) (mixtape.scunning.com)
+- [Difference in Differences, Causal Impact, Synthetic Controls](https://towardsdatascience.com/causal-inference-using-difference-in-differences-causal-impact-and-synthetic-control-f8639c408268) (towardsdatascience.com)
+- [Causal Inference Course](https://www.bradyneal.com/causal-inference-course) (bradyneal.com)
+- [Statistical Inference with R book](https://moderndive.com/index.html) (moderndive.com)
+- [Causal Analysis with PyMC](https://www.pymc-labs.io/blog-posts/causal-analysis-with-pymc-answering-what-if-with-the-new-do-operator/) (pymc-labs.io)
+- [Causal Inference Book](https://appliedcausalinference.github.io/aci_book/) (appliedcausalinference.github.io)
+- [Bootstrap Random Walks for Causal Inference Analysis on Time Series](https://cetagostini.medium.com/combining-random-walks-and-bootstrap-for-causal-inference-analysis-on-time-series-2ca89f95bbe6)
+- [Dagitty (DAG tool)](https://www.dagitty.net/) (dagitty.net)
+- [Causal Inference for The Brave and True](https://matheusfacure.github.io/python-causality-handbook/landing-page.html)
+- [r-causal.org](https://www.r-causal.org/)
+- [pysyncon](https://github.com/sdfordham/pysyncon/tree/main)
+- [causalfm-toolkit](https://causalfm-toolkit.readthedocs.io/en/latest/)
+
+### Regression {-}
+
+- [Using R for Introductory Econometrics](https://www.urfie.net/), also in Python and Julia (urfie.net)
+- [Some useful equations for nonlinear regression in R](https://www.statforbiology.com/nonlinearregression/usefulequations)
+- [Interpret Logistic Regression Coefficients](https://quantifyinghealth.com/interpret-logistic-regression-coefficients/)
+- [Interpret the Logistic Regression Intercept](https://quantifyinghealth.com/interpret-logistic-regression-intercept/)
+- [Logistic Regression in R (with Categorical Variables)](https://quantifyinghealth.com/logistic-regression-in-r-with-categorical-variables/)
+- [Understanding logistic regression using predicted probabilities](https://ajthurston.com/predprobs)
+
+### Statistics {#training-courses-and-reading .unnumbered}
+
+- [An Introduction to Statistical Learning](https://www.statlearning.com/)
+- [Forecasting: Principles and Practice](https://otexts.com/fpp3/)
+- [Introduction to Modern Statistics](https://openintro-ims.netlify.app/)
+- [Introduction to Advertising Measurement](https://kennethcwilbur.github.io/admeas/admeas.html#/title-slide)
+- [Bayes Rules!](https://www.bayesrulesbook.com/preface)
+- [Statistical Thinking for the 21st Century](https://statsthinking21.github.io/statsthinking21-core-site/index.html)
+
+### Marketing and Data Analytics Resources {#marketing-analytics-resources .unnumbered}
+
+- [Marketing Analytics with R](https://github.com/nicolasfguillaume/Marketing-Analytics-with-R) (github.com)
+- [Course](https://www.coursera.org/learn/foundations-marketing-analytics) (coursera.org)
+- [Marketing Analytics in R - Datacamp Course](https://www.datacamp.com/tracks/marketing-analytics-with-r) (datacamp.com)
+- [Marketing Analytics using R and Excel - Udemy Course](https://www.udemy.com/course/marketing-analytics-using-r-and-excel/) (udemy.com)
+- [R Marketing Analysis Packages](https://github.com/mhnierhoff/R-marketing-analysis-packages) (github.com)
+- [Hands-on Data Science for Marketing](https://github.com/yoonhwang/hands-on-data-science-for-marketing) (github.com)
+- [Python for Marketing Research](https://python-marketing-research.github.io/) (python-marketing-research.github.io)
+- [Elements of Data Science](https://allendowney.github.io/ElementsOfDataScience/README.html)
+- [Python for Data Analysis](https://wesmckinney.com/book/)
+
+## Part II. Experiments
+
+### A/B tests {-}
+
+- [Mobile ad creative: how to produce and deploy advertising creative at scale](https://mobiledevmemo.com/mobile-ad-creative-how-to-produce-test-and-deploy-advertising-creative-at-scale/) (mobiledevmemo.com)
+- [A/B Test Calculator](https://cxl.com/ab-test-calculator/) (cxl.com)
+- [abtest.design](https://abtest.design/)
+
+### Geo tests {-}
+
+- [Meta GeoLift for Python](https://facebookincubator.github.io/GeoLift/) (facebookincubator.github.io)
+- [causewise, the continuation of GeoLift for R](https://causewise.dev/) (causewise.dev)
+- [Synthetic Difference in Differences](https://arxiv.org/abs/1812.09970) (arxiv.org)
+- [Ghost Ads: Improving the Economics of Measuring Online Ad Effectiveness](https://doi.org/10.1509/jmr.15.0297) (doi.org)
+- [To Catch an Uplift: Measuring the Impact of Ads on Netflix](https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d) (netflixtechblog.com)
+- [Commuting Zones package](https://github.com/facebookincubator/CommutingZones) (github.com)
+- [Google Geo Experiment](https://github.com/google/GeoexperimentsResearch) (github.com)
+- [Synthetic Control TidySynth](https://github.com/edunford/tidysynth) (github.com)
+- [Google Meridian Geox](https://developers.google.com/meridian/geox)
+
+## Part III. Models
+
+### Marketing mix modeling {-}
+
+- [Google Meridian MMM](https://developers.google.com/meridian/mmm)
+- [Meta Robyn](https://facebookexperimental.github.io/Robyn/) (facebookexperimental.github.io)
+- [Facebook Prophet](https://facebook.github.io/prophet/docs/seasonality,_holiday_effects,_and_regressors.html) (facebook.github.io)
+- [Bayesian MMM](https://getrecast.com/bayesian-mmm/) (getrecast.com)
+- [MMM checklist](https://getrecast.com/mmm-checklist/) (getrecast.com)
+- [Seasonality](https://getrecast.com/seasonality/) (getrecast.com)
+- [Creative](https://getrecast.com/creative-performance/) (getrecast.com)
+- [MMM datasets](https://forecastegy.com/posts/free-high-quality-marketing-mix-modeling-datasets/) (forecastegy.com)
+- [Adstock (from Recast)](https://getrecast.com/adstock-rates/) (getrecast.com)
+- [Econometrics in Python](https://www.saxifrage.xyz/post/econometrics-python) (saxifrage.xyz)
+- [Econometrics in GSheets](https://www.saxifrage.xyz/post/econometrics-gsheets) (saxifrage.xyz)
+- [Geo Model](https://www.saxifrage.xyz/post/geo-models) (saxifrage.xyz)
+- [Data checklist](https://www.saxifrage.xyz/post/data-request-checklist) (saxifrage.xyz)
+- [HelloFresh example](https://engineering.hellofresh.com/bayesian-media-mix-modeling-using-pymc3-for-fun-and-profit-2bd4667504e6) (engineering.hellofresh.com)
+- [Media Effect Estimation with Orbit\'s KTR Model](https://juanitorduz.github.io/orbit_mmm/)
+- [pymc-marketing](https://github.com/pymc-labs/pymc-marketing)
+- [Better budgeting with Bayesian models: Bolt's story with PyMC-Marketing](https://bolt.eu/en/blog/budgeting-with-bayesian-models-pymc-marketing/)
+- [Calibration with experiments](https://juanitorduz.github.io/mmm_roas/) (juanitorduz.github.io)
+- [MaMiMo GitHub](https://github.com/Garve/mamimo) (github.com)
+- [mostlytidyMMM](https://lorenze3.github.io/mostlytidyMMM/)
+- [Estimating Long-term base](https://medium.com/@nialloulton/estimating-the-long-term-base-in-marketing-mix-models-864782323109) (medium.com)
+- [Prophetverse MMM](https://prophetverse.com/latest/mmm/)
+- [mmm-eval](https://mutinex.github.io/mmm-eval/)
+- [siMMMulator](https://facebookexperimental.github.io/siMMMulator/)
+
+### Diminishing Returns/Cost Curves/Response Curves {-}
+
+- [Diminishing Returns model](https://www.saxifrage.xyz/post/diminishing-returns) (saxifrage.xyz)
+- [One piece of calculus that can change the way you advertise](https://mackgrenfell.com/blog/mathematical-marketing-one-piece-of-calculus-that-can-change-the-way-you-advertise) (mackgrenfell.com)
+- [Marginal CPA](https://mackgrenfell.com/blog/marginal-cpa-explained) (mackgrenfell.com)
+
+### Budget Optimization {-}
+
+- [Dorfman-Steiner theorem](https://mpra.ub.uni-muenchen.de/10565/1/MPRA_paper_10565.pdf) (mpra.ub.uni-muenchen.de)
+- [Earning and Learning in Marketing Mix Models](https://arxiv.org/abs/2612.13736) (arxiv.org), with [code](https://github.com/pymc-labs/mmm-loop)
+
+### Attribution {-}
+
+- [How to game attribution models](https://web.archive.org/web/20170225085235/https://admend.com/the-5-most-common-attribution-models-and-how-to-game-them/) (web.archive.org)
+- [The fastshap R package](http://xai-tools.drwhy.ai/fastshap.html)
+- [SHAP: Shapley Additive Explanations](https://shap.readthedocs.io/en/latest/index.html)
+- [Marketing Channel Attribution With Markov Models In R](https://www.bounteous.com/insights/2016/06/30/marketing-channel-attribution-markov-models-r/)
+- [Shapley Value vs\. Markov Model in marketing attribution](https://windsor.ai/shapley-value-vs-markov-model-in-marketing-attribution/)
+- [ChannelAttribution](https://cran.r-project.org/web/packages/ChannelAttribution/index.html)
+- [MTA python package](https://github.com/eeghor/mta) (github.com)
+
+## Part IV. Customers
+
+### Cohort Analysis {-}
+
+- [Cohort Retention Analysis with BART](https://juanitorduz.github.io/retention_bart/)
+
+### Lifetime Value (LTV, CLV) {-}
+
+- [Customer Lifetime Value (CLV) in Python (PyMC)](https://www.pymc-marketing.io/en/stable/notebooks/clv/clv_quickstart.html)
+- [Marketing P&L using LTV and ROAS](https://mobiledevmemo.com/ltv-roas-marketing-p-and-l/) (mobiledevmemo.com)
+- [How much data is needed to predict LTV?](https://mobiledevmemo.com/much-data-needed-predict-ltv/)(mobiledevmemo.com)
+
+### Churn Analysis and Prediction {-}
+
+- [Kaplan-Meier Survival Analysis in Python](https://hollyemblem.medium.com/kaplan-meier-survival-analysis-in-python-bab1e2f26497)
+- [Churn Analysis in R](https://www.programmingr.com/churn-analysis/)
+- [Customer Churn Prediction in Telecommunication](https://medium.com/@helennpham0229/customer-churn-prediction-in-telecommunication-3672cb706316)
+
+### Segmentation {#product-segmentation .unnumbered}
+
+- [Gower distance](https://ruivieira.dev/gower-distance.html)
+
+### Decile Analysis {-}
+
+- [The Lost Art of Decile Analysis](https://medium.com/aryma-labs/the-lost-art-of-decile-analysis-a93f3636f1ad) (medium.com)
+
+## Part V. Brand, pricing and demand
+
+### Brand Measurement {-}
+
+- [Google's Brand Measurement Playbook](https://www.thinkwithgoogle.com/_qs/documents/18392/Modern_Brand_Measurement_Playbook.pdf) (thinkwithgoogle.com)
+- [Modelling short- and long-term marketing effects in the consumer purchase journey](https://doi.org/10.1016/j.ijresmar.2021.06.006) (doi.org)
+- [Bayesian VECM for long-term brand effects](https://towardsdatascience.com/bayesian-vecm-for-long-term-brand-effects-explained-and-stress-tested/) (towardsdatascience.com), with the [bayesian_vecm package](https://github.com/raz1470/bayesian_vecm)
+- [Long-term brand effects with brand metrics](https://www.pymc-marketing.io/en/stable/notebooks/mmm/mmm_brand_metrics_long_term.html) (pymc-marketing.io)
+
+### Share of Search {-}
+
+- [Branded Share of Search Reporting](https://we-discover.com/blog/share-of-search-reporting/)
+
+### Share of Brand {-}
+
+- [User Guide on R Package NBDdirichlet](https://github.com/cran/NBDdirichlet/blob/master/inst/doc/how-to-use-Dirichlet-marketing-model.org)
+- [Dirichlet Model](https://www.empgens.com/wp-content/uploads/2006/06/The-Dirichlet.pdf) (empgens.com)
+
+### Halo Effect {-}
+
+- [Halo Effect](https://www.saxifrage.xyz/post/halo-effect) (saxifrage.xyz)
+
+### Pricing Analysis {-}
+
+- [Van Westendorp\'s Price Sensitivity Meter](https://en.wikipedia.org/wiki/Van_Westendorp%27s_Price_Sensitivity_Meter)
+- [Gabor--Granger method](https://en.wikipedia.org/wiki/Gabor%E2%80%93Granger_method)
+- [Multilevel Elasticities for a Single SKU](https://juanitorduz.github.io/multilevel_elasticities_single_sku/) (juanitorduz.github.io)
+
+### Revenue Growth Analytics (Pricing/Margin) {-}
+
+- [Price Elasticity: What It Is & How to Calculate It](https://blog.hubspot.com/sales/price-elasticity)
+
+### Choice Modeling {-}
+
+- [Conjoint Analysis](https://rpubs.com/Sternonyos/899439)
+
+### Factor Analysis for Market Research {-}
+
+- [Factor Analysis](https://www.researchoptimus.com/article/factor-analysis.php) (researchoptimus.com)
+
+### Forecasting, time series and anomaly detection {-}
+
+- [Uber Orbit](https://github.com/uber/orbit) (github.com)
+- [Meta Prophet](https://meta.github.io/prophet/)
+- [PyTorch Forecasting Documentation](https://pytorch-forecasting.readthedocs.io/en/latest/index.html)
+- [Forecasting: Principles and Practice](https://otexts.com/fpp3/) (otexts.com)
+- [skforecast](https://skforecast.org/0.14.0/)
+- [Nixtlaverse](https://nixtlaverse.nixtla.io/)
+- [Greykite](https://linkedin.github.io/greykite/docs/1.0.0/html/index.html)
+- [Chronos](https://github.com/amazon-science/chronos-forecasting/tree/main)
+- [Anomaly Detection Toolkit (ADTK)](https://adtk.readthedocs.io/en/stable/)
+
+## Part VI. Channel playbooks
+
+### Paid search {-}
+
+- [Validating paid search ideas with calculus](https://mackgrenfell.com/blog/validating-paid-search-ideas-with-calculus) (mackgrenfell.com)
+- [Paid Search Demand and Supply Model](https://we-discover.com/case-study/building-a-paid-search-demand-and-supply-model/) (we-discover.com)
+
+### Creative Fatigue {#creative-fatiguefrequency .unnumbered}
+
+- [How to Find Unicorn Ads and Avoid Facebook Creative Fatigue](https://martechseries.com/mts-insights/guest-authors/find-unicorn-ads-avoid-facebook-creative-fatigue/)
+
+### SEO {#seogoogle-search-console .unnumbered}
+
+- [Google Search Updates](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) (status.search.google.com)
+- [Google Search Console for Python](https://github.com/joshcarty/google-searchconsole)
+- [Measuring SEO effectiveness using Causal Impact Analysis](https://wordlift.io/blog/en/entity/measuring-seo-effectiveness-using-causal-impact-analysis/#)
+- [CausalImpact for SEO](https://www.jcchouinard.com/causalimpact-for-seo/)
+
+### Virality (word of mouth) {-}
+
+- [Word of Mouth Coefficient](https://www.reforge.com/blog/word-of-mouth-coefficient) (reforge.com)
+- [How to calculate Word of Mouth coefficient](https://www.reforge.com/blog/how-to-calculate-your-word-of-mouth-coefficient) (reforge.com)
+- [Facebook viral marketing: When and why do apps "jump the shark?"](https://andrewchen.com/facebook-viral-marketing-when-and-why-do-apps-jump-the-shark/)
+
+### User Behavior Analysis {#web-analytics .unnumbered}
+
+- [Retentioneering Documentation](https://doc.retentioneering.com/stable/doc/index.html)
+
+## Part VII. Practice and tools
+
+### Exploratory Analysis {-}
+
+- [correlationfunnel library](https://business-science.github.io/correlationfunnel/)
+- [Data Explorer library](https://boxuancui.github.io/DataExplorer/) (boxuancui.github.io)
+- [naniar library](http://naniar.njtierney.com/) (naniar.njtierney.com)
+
+### Data Visualizations {#chartsgraphsvisualizations .unnumbered}
+
+- [From Data to Viz](https://www.data-to-viz.com/)
+- [Python Graph Gallery](https://python-graph-gallery.com/)
+- [R Graph Gallery](https://r-graph-gallery.com/)
+- [Fundamentals of Data Visualization](https://clauswilke.com/dataviz/)
+- [Modern Data Visualization with R](https://rkabacoff.github.io/datavis/)
+
+### R Language {-}
+
+- [Statistical Inference via Data Science: A ModernDive into R and the Tidyverse](https://moderndive.com/) (moderndive.com)
+- [R for Data Science](https://r4ds.had.co.nz/index.html) (r4ds.had.co.nz)
+- [An Introduction to Machine Learning with R](https://lgatto.github.io/IntroMachineLearningWithR/index.html) (lgatto.github.io)
+- [ggplot2: Elegant Graphics for Data Analysis](https://ggplot2-book.org/)
+- [Big Book of R](https://www.bigbookofr.com/)
+
+### Sentiment Analysis / Text Analysis {-}
+
+- [Supervised Machine Learning for Text Analysis in R](https://smltar.com/) (smltar.com)
+- [Text Mining with R (Book)](https://www.tidytextmining.com/) (tidytextmining.com)
+:::

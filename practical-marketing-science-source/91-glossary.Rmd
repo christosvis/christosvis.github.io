@@ -1,0 +1,118 @@
+# Glossary {#glossary}
+
+Adstock
+:   The carryover of an advertising effect into later periods. Geometric adstock carries a fixed share of each period's effect into the next (Chapter \@ref(mmm)).
+
+Attributed conversions
+:   Conversions a tracking rule assigns to a channel because the converting user was exposed to it. Not the same as incremental conversions (Chapters \@ref(purpose) and \@ref(attribution)).
+
+Average versus marginal return
+:   Average return is total outcome per unit of total spend; marginal return is the extra outcome from the next unit of spend. Budget decisions depend on the marginal return (Chapter \@ref(curves)).
+
+Backtest (rolling-origin)
+:   Evaluating a forecast by repeatedly fitting on data up to a date and forecasting the following period, then moving the date forward (Chapter \@ref(forecasting)).
+
+Calibration (of an MMM)
+:   Using experiment results to constrain a model's estimates, as a prior or an additional likelihood term (Chapter \@ref(validation)).
+
+Censoring
+:   Incomplete observation of a time-to-event outcome, such as customers who have not churned yet. Methods that ignore it are biased (Chapter \@ref(churn)).
+
+Cohort
+:   A group of customers acquired in the same period, usually also by the same channel, tracked by time since acquisition (Chapter \@ref(ltv)).
+
+Collider
+:   A variable caused by two others. Conditioning on it creates a spurious association between them (Chapter \@ref(causal)).
+
+Confounder
+:   A common cause of the treatment and the outcome. Failing to adjust for it biases the estimated effect (Chapter \@ref(causal)).
+
+Conjoint analysis
+:   A survey method in which respondents choose between product profiles, used to estimate the value of features and willingness to pay (Chapter \@ref(pricing)).
+
+Counterfactual
+:   What would have happened without the treatment. Every causal estimate compares an observed outcome with an estimated counterfactual (Chapter \@ref(causal)).
+
+CUPED
+:   A variance-reduction technique for experiments that adjusts outcomes using pre-experiment values of the same metric (Chapter \@ref(abtests)).
+
+Difference-in-differences (DiD)
+:   Comparing the change over time in a treated group with the change in a comparison group, under the assumption of parallel trends (Chapter \@ref(quasi)).
+
+Divergence (MCMC)
+:   A warning from Hamiltonian Monte Carlo samplers that the posterior geometry was not explored reliably, often fixed by reparameterization (Chapter \@ref(bayesmmm)).
+
+Double jeopardy
+:   The empirical regularity that smaller brands have fewer buyers who are also slightly less loyal (Chapter \@ref(brand)).
+
+Geo experiment
+:   An experiment that randomizes geographic regions rather than individuals to treatment and control (Chapter \@ref(geo)).
+
+Guardrail metric
+:   A metric that must not deteriorate in a test, such as unsubscribes or complaints, even if the primary metric improves (Chapters \@ref(abtests) and \@ref(crm)).
+
+Hazard ratio
+:   In survival models, the ratio of the instantaneous risk of the event between two groups. An association unless the grouping was randomized (Chapter \@ref(churn)).
+
+Holdout
+:   A randomly selected group deliberately not exposed to a treatment, used as the counterfactual (Chapters \@ref(lift) and \@ref(crm)).
+
+iROAS, iCPA
+:   Incremental return on ad spend and incremental cost per acquisition: outcomes caused by the spend, per unit of spend, and spend per caused acquisition.
+
+Incrementality factor
+:   The ratio of incremental to attributed conversions measured in an experiment, used to adjust platform reporting (Chapter \@ref(lift)).
+
+Intent-to-treat (ITT)
+:   An effect estimated by comparing groups as randomized, regardless of whether each unit actually received the treatment (Chapter \@ref(lift)).
+
+Lifetime value (LTV)
+:   The expected margin a customer generates over a defined horizon, often discounted (Chapter \@ref(ltv)).
+
+Marketing mix model (MMM)
+:   A regression model of a business outcome on media activity and other drivers over time, used for allocation and budget decisions (Chapters \@ref(mmm) to \@ref(curves)).
+
+Mediator
+:   A variable on the causal path from treatment to outcome. Adjusting for it removes part of the effect being measured (Chapter \@ref(causal)).
+
+Minimum detectable effect (MDE)
+:   The smallest true effect a design detects with a stated probability (usually 80%) at a stated significance level (Chapter \@ref(abtests)).
+
+Multiple comparisons
+:   The inflation of false positives when many metrics, segments or tests are examined (Chapter \@ref(abtests)).
+
+Parallel trends
+:   The assumption that treated and comparison groups would have followed parallel paths without treatment (Chapter \@ref(quasi)).
+
+Peeking
+:   Checking an experiment's result repeatedly and stopping when it looks significant, which inflates the false positive rate (Chapter \@ref(abtests)).
+
+Placebo test
+:   Running an analysis where no effect should exist (a fake treatment date or fake treated units) to check the method's false positive rate (Chapters \@ref(geo) and \@ref(quasi)).
+
+Posterior predictive check
+:   Comparing data simulated from a fitted Bayesian model with the observed data. Necessary but not sufficient evidence of a good model (Chapter \@ref(bayesmmm)).
+
+Prior predictive check
+:   Simulating from the priors alone to check that they imply plausible outcomes before fitting (Chapters \@ref(bayes) and \@ref(bayesmmm)).
+
+Response curve
+:   Expected outcome as a function of spend in a channel, whose slope is the marginal return (Chapter \@ref(curves)).
+
+Sample ratio mismatch (SRM)
+:   A statistically significant difference between the planned and observed split of units in an experiment, indicating a broken assignment or logging (Chapter \@ref(abtests)).
+
+Saturation
+:   Diminishing returns to spend within a period (Chapter \@ref(mmm)).
+
+Share of search
+:   A brand's share of branded search volume within its category, used as a leading indicator of market share (Chapter \@ref(brand)).
+
+Synthetic control
+:   A counterfactual built as a weighted combination of untreated units that tracks the treated unit before treatment (Chapters \@ref(geo) and \@ref(quasi)).
+
+Triangulation
+:   Combining evidence from several methods, with explicit allowances for each one's biases, to reach a decision (Chapter \@ref(triangulation)).
+
+Uplift
+:   The individual-level difference a treatment makes to an outcome. Targeting by uplift differs from targeting by predicted risk or engagement (Chapter \@ref(churn)).

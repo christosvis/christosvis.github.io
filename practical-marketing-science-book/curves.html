@@ -280,6 +280,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="8.3" data-path="lift.html"><a href="/practical-marketing-science-book/lift#worked-example-from-a-study-readout-to-usable-numbers"><i class="fa fa-check"></i><b>8.3</b> Worked example: from a study readout to usable numbers</a>
 <ul>
 <li class="chapter" data-level="8.3.1" data-path="lift.html"><a href="/practical-marketing-science-book/lift#intent-to-treat-versus-reached-users"><i class="fa fa-check"></i><b>8.3.1</b> Intent-to-treat versus reached users</a></li>
+<li class="chapter" data-level="8.3.2" data-path="lift.html"><a href="/practical-marketing-science-book/lift#check-the-split-before-the-result"><i class="fa fa-check"></i><b>8.3.2</b> Check the split before the result</a></li>
 </ul></li>
 <li class="chapter" data-level="8.4" data-path="lift.html"><a href="/practical-marketing-science-book/lift#sizing-the-holdout"><i class="fa fa-check"></i><b>8.4</b> Sizing the holdout</a></li>
 <li class="chapter" data-level="8.5" data-path="lift.html"><a href="/practical-marketing-science-book/lift#using-a-lift-study"><i class="fa fa-check"></i><b>8.5</b> Using a lift study</a></li>
@@ -330,8 +331,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="12.4" data-path="curves.html"><a href="/practical-marketing-science-book/curves#optimizing-the-allocation"><i class="fa fa-check"></i><b>12.4</b> Optimizing the allocation</a></li>
 <li class="chapter" data-level="12.5" data-path="curves.html"><a href="/practical-marketing-science-book/curves#setting-the-total-budget"><i class="fa fa-check"></i><b>12.5</b> Setting the total budget</a></li>
 <li class="chapter" data-level="12.6" data-path="curves.html"><a href="/practical-marketing-science-book/curves#turning-a-recommendation-into-a-test"><i class="fa fa-check"></i><b>12.6</b> Turning a recommendation into a test</a></li>
-<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.7</b> Checklist</a></li>
-<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.8</b> Further reading</a></li>
+<li class="chapter" data-level="12.7" data-path="curves.html"><a href="/practical-marketing-science-book/curves#keeping-the-model-learning"><i class="fa fa-check"></i><b>12.7</b> Keeping the model learning</a></li>
+<li class="chapter" data-level="12.8" data-path="curves.html"><a href="/practical-marketing-science-book/curves#checklist-11"><i class="fa fa-check"></i><b>12.8</b> Checklist</a></li>
+<li class="chapter" data-level="12.9" data-path="curves.html"><a href="/practical-marketing-science-book/curves#further-reading-11"><i class="fa fa-check"></i><b>12.9</b> Further reading</a></li>
 </ul></li>
 <li class="chapter" data-level="13" data-path="attribution.html"><a href="/practical-marketing-science-book/attribution"><i class="fa fa-check"></i><b>13</b> Attribution and its limits</a>
 <ul>
@@ -401,7 +403,10 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="18.2.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#worked-example-finding-a-lead-that-is-really-there"><i class="fa fa-check"></i><b>18.2.1</b> Worked example: finding a lead that is really there</a></li>
 </ul></li>
 <li class="chapter" data-level="18.3" data-path="brand.html"><a href="/practical-marketing-science-book/brand#what-brand-growth-looks-like-double-jeopardy"><i class="fa fa-check"></i><b>18.3</b> What brand growth looks like: double jeopardy</a></li>
-<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a></li>
+<li class="chapter" data-level="18.4" data-path="brand.html"><a href="/practical-marketing-science-book/brand#measuring-brand-effects-causally"><i class="fa fa-check"></i><b>18.4</b> Measuring brand effects causally</a>
+<ul>
+<li class="chapter" data-level="18.4.1" data-path="brand.html"><a href="/practical-marketing-science-book/brand#if-you-model-the-long-term-anyway"><i class="fa fa-check"></i><b>18.4.1</b> If you model the long term anyway</a></li>
+</ul></li>
 <li class="chapter" data-level="18.5" data-path="brand.html"><a href="/practical-marketing-science-book/brand#checklist-17"><i class="fa fa-check"></i><b>18.5</b> Checklist</a></li>
 <li class="chapter" data-level="18.6" data-path="brand.html"><a href="/practical-marketing-science-book/brand#further-reading-17"><i class="fa fa-check"></i><b>18.6</b> Further reading</a></li>
 </ul></li>
@@ -695,8 +700,21 @@ Figure 12.1: Weekly response curves from the calibrated model with demand proxy 
 <h2><span class="header-section-number">12.6</span> Turning a recommendation into a test<a href="/practical-marketing-science-book/curves#turning-a-recommendation-into-a-test" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The most defensible way to act on an optimizer is to treat its output as a hypothesis. Move part of the way toward the recommended allocation, in a way that can be measured: a heavy-up in a subset of regions for the channel the model wants to grow, a scale-back in regions for the channel it wants to cut (Chapter <a href="/practical-marketing-science-book/geo#geo">6</a>). The result either confirms the curve, in which case you move further, or corrects it, in which case the model is recalibrated. Over a few cycles this converges on an allocation that rests on measured marginal returns rather than on functional-form assumptions.</p>
 </div>
-<div id="checklist-11" class="section level2 hasAnchor" number="12.7">
-<h2><span class="header-section-number">12.7</span> Checklist<a href="/practical-marketing-science-book/curves#checklist-11" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="keeping-the-model-learning" class="section level2 hasAnchor" number="12.7">
+<h2><span class="header-section-number">12.7</span> Keeping the model learning<a href="/practical-marketing-science-book/curves#keeping-the-model-learning" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Most teams repeat this cycle: fit, optimize, spend what the optimizer says, refit. Followed exactly, the loop has a side effect. Once every channel sits at its recommended level, spend stops varying, and variation in spend is what the model learns from. The curves stop getting sharper, and a channel the model wrongly gave little budget never gets the chance to prove it wrong.</p>
+<p>Orduz and De Rosa (2026) simulated this loop for a year with weekly refits. Following the optimizer exactly removed about 30% of the model’s starting uncertainty. A policy that sometimes moved 10% or 25% of the weekly budget between two channels, with the total unchanged, removed about 52%. In a stable market the extra learning was cheap: the policy gave up 1.2% of annual revenue against the best possible plan, compared with 0.8% for following the optimizer. When the model started out wrong about an underfunded channel, the order reversed sharply: following the optimizer gave up about 34% and the exploring policy about 4%. These are results from one simulated market, so take the direction from them, not the percentages.</p>
+<p>In practice, keep a small standing <strong>test slice</strong> of spend:</p>
+<ul>
+<li><strong>Small and occasional.</strong> In the simulation, moves happened about one week in ten. The slice is a running cost of measurement, so agree on it with the budget owner up front.</li>
+<li><strong>Aimed at what the model does not know.</strong> Move the channels where the plausible curves disagree most. In the simulation, aimed moves beat random moves of the same size in 18 of 20 runs.</li>
+<li><strong>Logged.</strong> Record each move, its size and why it was made, so that it can be told apart from ordinary budget changes later. If moves are drawn at random, record the probabilities too.</li>
+<li><strong>Checked.</strong> Track the width of each channel’s saturation and marginal ROI intervals from refit to refit. If they stop narrowing while new data keeps arriving, the loop is starving the model.</li>
+</ul>
+<p>This suits channels that can be moved from week to week. For the others, the regional tests above do the same job.</p>
+</div>
+<div id="checklist-11" class="section level2 hasAnchor" number="12.8">
+<h2><span class="header-section-number">12.8</span> Checklist<a href="/practical-marketing-science-book/curves#checklist-11" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div class="checklist">
 <ul>
 <li>Is the decision based on marginal ROI at current spend, not average ROI?</li>
@@ -705,17 +723,18 @@ Figure 12.1: Weekly response curves from the calibrated model with demand proxy 
 <li>Are optimizer bounds kept within the historically observed spend range?</li>
 <li>Is the expected gain reported with its uncertainty and the probability of a loss?</li>
 <li>Is the recommendation implemented as a measurable step (heavy-up or scale-back test) rather than all at once?</li>
+<li>Does spend still vary enough for the model to keep learning, and are interval widths tracked across refits?</li>
 </ul>
 </div>
 </div>
-<div id="further-reading-11" class="section level2 hasAnchor" number="12.8">
-<h2><span class="header-section-number">12.8</span> Further reading<a href="/practical-marketing-science-book/curves#further-reading-11" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="further-reading-11" class="section level2 hasAnchor" number="12.9">
+<h2><span class="header-section-number">12.9</span> Further reading<a href="/practical-marketing-science-book/curves#further-reading-11" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <ul>
 
 <li><em>Dorfman-Steiner theorem</em> for the classic economics of optimal advertising budgets.</li>
 <li><em>Budgeting with Bayesian models</em> (Bolt) for optimizers built on Bayesian MMMs.</li>
 <li>PyMC-Marketing and Meridian budget optimizer documentation.</li>
-
+<li><em>Earning and Learning in Marketing Mix Models</em> (Orduz and De Rosa), with code. The simulation behind the test-slice advice.</li>
 </ul>
 <p>Full links are in Appendix <a href="/practical-marketing-science-book/resources#resources">A</a>.</p>
 

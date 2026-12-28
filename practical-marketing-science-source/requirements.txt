@@ -1,0 +1,10 @@
+# Python packages the chapters need (R needs bookdown and reticulate)
+numpy
+pandas
+scipy
+matplotlib
+statsmodels
+scikit-learn
+pymc
+arviz
+netcdf4

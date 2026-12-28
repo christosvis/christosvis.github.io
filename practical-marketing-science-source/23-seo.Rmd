@@ -1,0 +1,95 @@
+# SEO measurement {#seo}
+
+::: {.decision}
+Whether a change to your site (titles, templates, internal linking, content, technical fixes) improved organic search traffic, given that search engines change their rankings constantly and nobody can randomize users.
+:::
+
+## Why SEO is hard to measure
+
+Organic search traffic is driven by rankings you do not control. Search engines update their algorithms many times a year, competitors change their pages, seasonality moves demand, and your own other changes overlap. A before-and-after comparison on the pages you changed attributes all of that to your change. And you cannot randomize users, because the search engine decides what every user sees.
+
+What you *can* randomize is **pages**. If a site has many pages of the same type (product pages, location pages, help articles, blog posts), randomly assign some to receive the change and keep the rest as controls. Both groups experience the same algorithm updates, seasonality and competition; the difference in how their traffic changes estimates the effect.
+
+## Worked example: an SEO split test
+
+A site has 400 pages of the same template. On day 90, a new title format goes live on 200 randomly chosen pages, and truly lifts their organic clicks by 6%. On day 80, a search engine update independently lifts traffic on all pages by about 10%, and the site's traffic is seasonally rising anyway.
+
+```{python seo-1}
+import numpy as np, pandas as pd, warnings
+warnings.filterwarnings("ignore")
+
+rng = np.random.default_rng(23)
+P, T, LAUNCH, UPDATE, LIFT = 400, 120, 90, 80, 0.06
+page_base = rng.lognormal(np.log(40), 0.9, P)                     # daily clicks per page
+day = np.arange(T)
+common = (1 + 0.002 * day) * (1 - 0.15 * np.isin(day % 7, [5, 6])) * np.where(day >= UPDATE, 1.10, 1.0)
+treated = np.zeros(P, bool)
+treated[rng.permutation(P)[: P // 2]] = True
+effect = np.where(treated[:, None] & (day[None, :] >= LAUNCH), 1 + LIFT, 1.0)
+page_noise = np.exp(np.cumsum(rng.normal(0, 0.01, (P, T)), axis=1))       # pages drift independently
+clicks = rng.poisson(page_base[:, None] * common[None, :] * page_noise * effect)
+
+pre, post = slice(50, LAUNCH), slice(LAUNCH, T)
+before = clicks[:, pre].mean(1); after = clicks[:, post].mean(1)
+naive = after[treated].sum() / before[treated].sum() - 1
+
+# Difference-in-differences on page-level log ratios, with a bootstrap over pages
+log_ratio = np.log((after + 1) / (before + 1))
+did = lambda idx: np.exp(log_ratio[idx][treated[idx]].mean() - log_ratio[idx][~treated[idx]].mean()) - 1
+est = did(np.arange(P))
+boot = [did(rng.integers(0, P, P)) for _ in range(2000)]
+print(f"Naive before/after on changed pages: {naive:+.1%}")
+print(f"Split test (DiD vs control pages):   {est:+.1%}  (95% CI {np.quantile(boot, .025):+.1%} to "
+      f"{np.quantile(boot, .975):+.1%}); true {LIFT:+.0%}")
+```
+
+```{python seo-plot, fig.cap="Organic clicks for changed and control pages (7-day averages, indexed to the pre-period). The algorithm update moves both groups; only the title change separates them."}
+import matplotlib.pyplot as plt
+idx = lambda m: pd.Series(clicks[m].sum(0) / clicks[m][:, pre].sum(0).mean()).rolling(7, center=True).mean()
+fig, ax = plt.subplots(figsize=(7, 2.7))
+ax.plot(day, idx(treated), lw=2, label="Changed pages")
+ax.plot(day, idx(~treated), lw=2, ls="--", label="Control pages")
+ax.axvline(UPDATE, ls=":", color="#6B6B6B")
+ax.text(UPDATE + 1, ax.get_ylim()[0] + 0.01, "algorithm update", fontsize=8)
+ax.axvline(LAUNCH, color="#C8102E", lw=1)
+ax.text(LAUNCH + 1, ax.get_ylim()[1] - 0.04, "change live", fontsize=8, color="#C8102E")
+ax.set_xlabel("Day")
+ax.set_ylabel("Clicks (pre-period = 1)")
+ax.legend(loc="upper left")
+plt.tight_layout()
+plt.show()
+```
+
+The naive comparison credits the change with the algorithm update and the seasonal rise, and reports an effect several times too large. The split test differences them out and recovers the true lift with an honest interval.
+
+## Designing SEO tests
+
+- **Page groups must be comparable**: same template, similar traffic profile. Randomize within strata of traffic (for example, pair pages by pre-period clicks and randomize within each pair) to improve balance and power.
+- **Enough pages and traffic.** Page-level traffic is highly variable; dozens of pages with little traffic each will rarely detect a realistic effect. Run a placebo analysis on historical data first (pretend a change happened, as in Chapter \@ref(quasi)) to see what effect size the design can detect.
+- **Allow for crawling and indexing.** Search engines take days to weeks to re-crawl and re-rank changed pages. Define the readout window from launch plus indexing time, and check in the search console when changed pages were recrawled.
+- **Watch for spillover.** Changes to internal linking or site-wide elements affect control pages too. Those changes need a site-level design (CausalImpact against other sites or markets, Chapter \@ref(quasi)) rather than a page split.
+
+## Data caveats
+
+Search console data is aggregated and partly anonymized: rare queries are hidden, figures are rounded, and query-level and page-level totals do not always reconcile. Use page-level clicks for tests, keep the extraction method fixed, and log search engine updates and your own site releases in the change log (Chapter \@ref(data)), because they are the most common confounders in organic traffic analysis.
+
+::: {.pitfall}
+Attributing an organic traffic change to an SEO project without a comparison group. Algorithm updates, seasonality and competitor changes routinely move organic traffic by more than any single change you make.
+:::
+
+## Checklist
+
+::: {.checklist}
+- Can the change be tested by randomizing comparable pages into changed and control groups?
+- Is randomization stratified by pre-period traffic, and has a placebo analysis shown the design can detect a realistic effect?
+- Does the readout window allow for crawling and re-ranking?
+- Are site-wide changes analyzed with a site-level quasi-experiment instead of a page split?
+- Are search engine updates and site releases in the change log?
+:::
+
+## Further reading
+
+- *Measuring SEO effectiveness using causal impact analysis* (WordLift)
+- *CausalImpact for SEO* (JC Chouinard)
+
+Full links are in Appendix \@ref(resources).

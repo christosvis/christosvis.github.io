@@ -1,0 +1,178 @@
+# (PART) Foundations {-}
+
+# What marketing science is for {#purpose}
+
+::: {.decision}
+Whether a measurement effort is worth doing at all, which evidence to trust when sources disagree, and how to organize a measurement program so that it keeps feeding budget decisions instead of producing reports nobody acts on.
+:::
+
+## Measurement exists to change decisions
+
+Marketing science is not the production of numbers. It is the reduction of uncertainty around decisions that cost money. If a measurement cannot plausibly change what someone does, it is not worth its cost, however elegant it is.
+
+Marketing teams make four kinds of decisions, and each needs a different kind of evidence:
+
+| Decision | Typical question | Evidence that answers it | Precision needed |
+|:--|:--|:--|:--|
+| **Level** | How much should we spend in total next quarter? | Marketing mix model, aggregate experiments | Low to medium |
+| **Allocation** | Where should the next euro go? | Response curves, marginal returns by channel and market | Medium |
+| **Keep or kill** | Does this channel or tactic work at all? | Incrementality experiment | Medium to high |
+| **Execution** | Which creative, audience or bid strategy? | A/B tests inside a platform, platform reporting | Relative ranking only |
+
+Two things follow from this table. First, no single method answers all four. An MMM is good at level and allocation, poor at creative choice. A platform A/B test is good at execution, silent on whether the channel is incremental at all. Second, the precision you need depends on the decision. If a channel's return would have to fall by half before you changed its budget, an estimate within plus or minus 30% is already enough. Spending another quarter to tighten that interval is wasted effort.
+
+This is the idea of **value of information**: a measurement is worth what it saves you in expected bad decisions. A practical version of it is to ask, before any analysis, "what would we do differently if the answer came out high, and what if it came out low?" If both answers lead to the same action, skip the analysis.
+
+## Three numbers that get confused
+
+Most arguments about marketing performance are really arguments between three different quantities that share the same name.
+
+| Quantity | Definition | Where it comes from | What it is good for |
+|:--|:--|:--|:--|
+| **Attributed** | Conversions a tracking rule assigns to a channel | Platform reporting, analytics tools, multi-touch attribution | Relative comparisons within a channel; operational optimization |
+| **Incremental (average)** | Conversions that would not have happened without the channel, divided over its total spend | Experiments, well-identified models | Keep-or-kill decisions; checking whether a channel works at all |
+| **Marginal** | Extra conversions from the *next* unit of spend | Response curves from MMM or dose-response experiments | Allocation and budget level |
+
+Attributed and incremental numbers can differ by an order of magnitude. Average and marginal numbers differ whenever returns diminish, which is almost always. A channel can have an excellent average incremental return and a terrible marginal one because it is already saturated. Budget decisions are made at the margin, so the marginal number is the one that matters for allocation, and it is also the one hardest to measure.
+
+## Worked example: how attribution flatters retargeting
+
+To see how far apart attributed and incremental numbers can be, we simulate a market where we know the truth. Each of 200,000 users has a baseline probability of converting with no advertising at all. Two channels run:
+
+- **Retargeting** reaches users who have already shown interest, so its audience is selected on intent. It raises conversion probability by a true 0.4 percentage points.
+- **Prospecting** reaches users roughly at random and raises conversion probability by a true 1.0 percentage point.
+
+Conversions are credited with a last-touch rule: if a user saw both, retargeting gets the credit because it comes later in the journey.
+
+```{python purpose-1}
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(42)
+n = 200_000
+
+intent = rng.beta(1, 30, n)  # baseline conversion probability (mean ~3%)
+# retargeting is selected on intent; prospecting reaches people roughly at random
+exposed_rt = rng.random(n) < np.clip(intent * 6, 0, 0.9)
+exposed_pr = rng.random(n) < 0.25
+
+LIFT_RT, LIFT_PR = 0.004, 0.010   # true absolute lifts
+u = rng.random(n)            # one draw per user, reused for the counterfactuals
+
+def converts(rt_on=True, pr_on=True):
+    p = intent + LIFT_RT * exposed_rt * rt_on + LIFT_PR * exposed_pr * pr_on
+    return u < p
+
+actual = converts()
+incremental = {
+    "Retargeting": actual.sum() - converts(rt_on=False).sum(),
+    "Prospecting": actual.sum() - converts(pr_on=False).sum(),
+}
+attributed = {   # last touch: retargeting wins whenever both touched the user
+    "Retargeting": (actual & exposed_rt).sum(),
+    "Prospecting": (actual & exposed_pr & ~exposed_rt).sum(),
+}
+spend = {"Retargeting": 30_000, "Prospecting": 60_000}
+
+tbl = pd.DataFrame({"Spend (EUR)": spend, "Attributed conv.": attributed,
+                    "Incremental conv.": incremental})
+tbl["Attributed CPA"] = (tbl["Spend (EUR)"] / tbl["Attributed conv."]).round(0)
+tbl["Incremental CPA"] = (tbl["Spend (EUR)"] / tbl["Incremental conv."]).round(0)
+tbl["Attributed / incr."] = (tbl["Attributed conv."] / tbl["Incremental conv."]).round(1)
+print(tbl.T.to_string())   # transposed to fit the page
+```
+
+```{python attribution-plot, fig.cap="Attributed versus incremental CPA in the simulated market. Attribution ranks the channels in the wrong order."}
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(7, 3.4))
+x = np.arange(2)
+ax.bar(x - 0.18, tbl["Attributed CPA"], 0.36, label="Attributed CPA")
+ax.bar(x + 0.18, tbl["Incremental CPA"], 0.36, label="Incremental CPA (true)")
+ax.set_xticks(x, tbl.index)
+ax.set_ylabel("Cost per conversion (EUR)")
+ax.set_yscale("log")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
+ax.set_title("Same campaigns, two very different answers")
+plt.tight_layout()
+plt.show()
+```
+
+Attribution makes retargeting look like the cheapest channel by a wide margin. In truth it is the most expensive per incremental conversion. Nothing in the attribution rule is broken; it does exactly what it says. The problem is that retargeting's audience would have converted at a high rate anyway, and last-touch credits all of those conversions to the last ad they saw. Any channel whose targeting is correlated with existing purchase intent (retargeting, branded search, CRM to engaged users, affiliates with coupon sites) will look better in attribution than it is.
+
+The general lesson: **attribution measures who was touched before converting, not who was persuaded to convert.** Only a comparison against a counterfactual can measure the second.
+
+::: {.pitfall}
+Presenting platform-reported ROAS or attributed CPA as if it were incremental. Platform numbers are useful for comparing ad sets within a platform, where the selection bias is roughly constant. They are not evidence that a channel pays for itself.
+:::
+
+## An evidence hierarchy
+
+Because different sources answer different questions with different biases, a measurement program needs an explicit rule for which source wins when they disagree. One useful version, sometimes called the BEATS framework, ranks five layers from most to least authoritative:
+
+1. **B**usiness outcomes: revenue, accounts, margin, blended CAC from finance or the data warehouse. This is ground truth for *what happened* but says nothing about *why*.
+2. **E**xperiments: holdouts, geo tests, conversion lift studies. The strongest evidence for causality, but narrow in time and scope.
+3. **A**nalytics and models: marketing mix models, leading indicators such as branded search and site traffic. Broad coverage, but every causal claim rests on modeling assumptions.
+4. **T**racking: pixels, platform attribution, multi-touch attribution. Granular and fast, but measures correlation with conversion paths.
+5. **S**urveys: self-reported attribution ("how did you hear about us?"). Useful for channels tracking cannot see (podcasts, word of mouth, offline), but subject to recall bias.
+
+The ranking is about **authority, not usefulness**. Lower layers are faster, cheaper and more granular, which is why you use them day to day. The ranking tells you what to do when they conflict: a survey never overrides the finance numbers, and a model never overrides a well-run experiment on the same question. When a model and an experiment disagree, the right move is usually to recalibrate the model toward the experiment (Chapter \@ref(validation)), not to average the two.
+
+| Layer | Answers | Latency | Granularity | Main bias |
+|:--|:--|:--|:--|:--|
+| Business outcomes | What happened in total | Days to months | Low | None for totals; no causal attribution |
+| Experiments | Did X cause Y, here, now | Weeks | Low to medium | External validity (time, market, scale) |
+| Models | How much did each driver contribute | Weeks | Medium | Specification and confounding |
+| Tracking | Who touched what before converting | Real time | High | Selection on intent; signal loss |
+| Surveys | What customers remember | Days | Medium | Recall and salience |
+
+## Triangulation: agreement and divergence
+
+When all layers tell the same story (blended CAC fell, an experiment shows good incremental CAC, leading indicators are up, platform CPAs fell, and more survey respondents name the channel), you can act with confidence. The interesting cases are divergences, and each pattern points to a specific diagnosis:
+
+- **Platform says up, business says flat.** The platform is probably claiming credit for conversions that would have happened anyway, or modeled conversions have changed. Check for a tracking or attribution-window change before anything else.
+- **Experiment says strong, model says weak.** The model may be under-crediting the channel because its spend is collinear with another driver, or the experiment ran in an unrepresentative period or market. Recalibrate the model with the experiment and check whether the test conditions match normal operation.
+- **Model says strong, nothing else does.** Be suspicious. A channel whose spend rises with seasonal demand can absorb credit for the season (Chapter \@ref(causal)). Look for a test that can confirm it.
+- **Survey says strong, tracking says weak.** Often a channel tracking cannot see, such as podcasts, video, word of mouth or offline. This is a candidate for a geo test, not a reason to dismiss either source.
+
+Divergence is information. It tells you either that one source is broken or that you have learned something about how the channel works.
+
+## Running measurement as a program
+
+Individual analyses rarely change much. A program that keeps a small set of methods in a feedback loop does. A minimal operating model has four parts:
+
+1. **Always-on reporting** from the business layer, cut by market and channel, with a log of every tracking change, naming change and promotion so that nobody compares across a break unknowingly (Chapter \@ref(data)).
+2. **A model** (usually an MMM) refreshed on a fixed cadence, monthly or quarterly, used for level and allocation decisions.
+3. **An experiment calendar** that targets the model's biggest uncertainties, not whatever a channel owner happens to want tested.
+4. **A calibration loop**: each experiment result is fed back into the model as a prior or constraint, and the model's predictions are checked against the next experiment.
+
+Deciding what to test next is itself a prioritization problem. A simple scoring rule works well in practice:
+
+$$
+\text{priority} \;\propto\; \text{spend} \times \text{uncertainty in incremental return} \times P(\text{result changes the budget})
+$$
+
+A large channel with a well-established return scores low on uncertainty. A small channel scores low on spend. The best candidates are large channels whose incremental return nobody really knows, which in most companies means paid social prospecting, video and upper-funnel display.
+
+::: {.pitfall}
+Measuring what is easy instead of what is uncertain. Teams often re-test paid search because it is easy to test, while the channels absorbing the most unexplained spend go untested for years.
+:::
+
+## Checklist
+
+::: {.checklist}
+- What decision will this analysis inform, and who will make it?
+- What would we do if the answer came out high? If it came out low? If both are the same, stop.
+- Is the question about attributed, incremental or marginal performance? Is the method able to answer that question?
+- Which evidence layer does the method belong to, and does a higher layer already disagree with it?
+- What precision is needed for the decision, and can the planned design deliver it?
+- Is there a tracking change, naming change or promotion in the window that would break a comparison?
+:::
+
+## Further reading
+
+- *Google's Measurement Playbook* and *Brand Measurement Playbook*. Clear vendor-side statements of the experiment, model and attribution triad.
+- Kenneth Wilbur's *Advertising Measurement* lecture slides. A rigorous academic overview of why observational ad measurement is hard.
+- *How to game attribution models* (Admend, archived). A short, sobering list of the ways attribution rules can be exploited.
+
+Full links are in Appendix \@ref(resources).
