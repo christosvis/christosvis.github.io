@@ -150,7 +150,7 @@ Good monitoring combines both: a residual rule for sharp one-day problems, and a
 - **Prophet** and **NeuralProphet**: decomposable trend-seasonality-holiday models, easy to set up for business data.
 - **Nixtla's statsforecast and neuralforecast**: fast implementations of many models, convenient for backtesting at scale.
 - **Foundation models** such as Chronos: pretrained forecasters that can work without fitting; worth backtesting against the simple baselines before relying on them.
-- **Anomaly and change-point detection**: `ruptures`, `adtk`, Kats, `Rbeast`.
+- **Anomaly and change-point detection**: `ruptures`, Kats, `Rbeast`.
 
 ## Checklist
 
@@ -168,6 +168,6 @@ Good monitoring combines both: a residual rule for sharp one-day problems, and a
 - *Forecasting: Principles and Practice* (Hyndman and Athanasopoulos) and its Python read-along; *skforecast*, *Greykite* (LinkedIn) and *Orbit* (Uber).
 - Prophet's documentation on seasonality, holidays and regressors; *NeuralProphet*.
 - *Nixtlaverse*, *Chronos* (Amazon) and its quickstart notebook, *pytorch-forecasting*, *AutoTS*, *Kats* (Meta), *modeltime* and *timetk* (R).
-- `ruptures` for change points, `adtk` for anomaly detection, `stumpy` for matrix-profile pattern search, and `aeon` for time-series machine learning.
+- `ruptures` for change points, `stumpy` for matrix-profile pattern search, and `aeon` for time-series machine learning.
 
 Full links are in Appendix \@ref(resources).

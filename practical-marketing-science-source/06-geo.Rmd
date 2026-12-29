@@ -177,7 +177,7 @@ Reading the test while it is running and extending it "until it becomes signific
 
 ## Things that break geo tests
 
-- **Spillover.** People in control regions see the treated media (national TV, regional TV with overlapping coverage, people commuting into treated cities). Spillover biases the estimate toward zero. Commuting zones and buffer regions excluded from both groups reduce it.
+- **Spillover.** People in control regions see the treated media (national TV, regional TV with overlapping coverage, people commuting into treated cities). Spillover biases the estimate toward zero. Commuting zones and buffer regions excluded from both groups reduce it. If some control regions were probably exposed anyway, list them from the media plan before you see the result, then rerun the analysis without them. If the pre-period fit is poor without them, the iterative synthetic control method keeps them in: it first replaces each one's test-period values with a prediction built from the unaffected controls. Report the original and the rerun side by side. If the conclusion changes, the test cannot settle the question without knowing how large the spillover was.
 - **Imprecise geo-targeting.** Digital platforms target by inferred location, which leaks across borders. Check delivery reports by region; a "go-dark" region still getting 15% of its normal impressions is a weaker treatment than designed.
 - **One region dominating.** If one metropolitan region holds a third of the business, it will dominate both the treated total and the synthetic control. Consider splitting it, excluding it, or assigning it to control.
 - **Other changes during the test.** A regional promotion, a sales team push, a local news story. Freeze other regional activity where possible and log anything that happens (Chapter \@ref(data)).
@@ -203,7 +203,7 @@ Reading the test while it is running and extending it "until it becomes signific
 - *Synthetic Difference in Differences* (Arkhangelsky and co-authors). The paper behind the method.
 - *Commuting Zones* (Meta). Geographic units designed to reduce spillover.
 - Google's *matched_markets* (with design and post-analysis notebooks), *trimmed_match* and *GeoexperimentsResearch* (time-based regression).
-- *tidysynth* (R) and *pysyncon*, *mlsynth* (Python) for synthetic control.
+- *tidysynth* (R) and *pysyncon*, *mlsynth* (Python) for synthetic control. The *mlsynth* documentation also covers methods for controls affected by spillover.
 - *openlift* (GitHub). A lighter-weight open-source geo lift tool.
 
 Full links are in Appendix \@ref(resources).
