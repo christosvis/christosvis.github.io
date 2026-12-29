@@ -215,6 +215,7 @@ This appendix collects the public resources the further-reading sections draw on
 - [Nixtlaverse](https://nixtlaverse.nixtla.io/)
 - [Greykite](https://linkedin.github.io/greykite/docs/1.0.0/html/index.html)
 - [Chronos](https://github.com/amazon-science/chronos-forecasting/tree/main)
+- [TimesFM](https://github.com/google-research/timesfm)
 - [ruptures](https://centre-borelli.github.io/ruptures-docs/) (change-point detection)
 
 ## Part VI. Channel playbooks
