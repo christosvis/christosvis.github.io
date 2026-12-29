@@ -149,7 +149,7 @@ Good monitoring combines both: a residual rule for sharp one-day problems, and a
 - **Classical**: `statsmodels` (ETS, SARIMAX, regression with Fourier terms), the `forecast` and `fable` packages in R.
 - **Prophet** and **NeuralProphet**: decomposable trend-seasonality-holiday models, easy to set up for business data.
 - **Nixtla's statsforecast and neuralforecast**: fast implementations of many models, convenient for backtesting at scale.
-- **Foundation models** such as Chronos: pretrained forecasters that can work without fitting; worth backtesting against the simple baselines before relying on them.
+- **Foundation models** such as Chronos (Amazon) and TimesFM (Google): pretrained forecasters that can work without fitting. TimesFM can also be called in SQL through BigQuery; check the license before using downloaded weights at work, since those of version 3.0 are for non-commercial use only. Backtest them against the simple baselines on periods after the model's training data ends. Otherwise the model may already have seen the test period, in your series or in others that move with it, and the backtest will look too good. If the training cutoff is not published, use periods after the model's release.
 - **Anomaly and change-point detection**: `ruptures`, Kats, `Rbeast`.
 
 ## Checklist
@@ -167,7 +167,7 @@ Good monitoring combines both: a residual rule for sharp one-day problems, and a
 
 - *Forecasting: Principles and Practice* (Hyndman and Athanasopoulos) and its Python read-along; *skforecast*, *Greykite* (LinkedIn) and *Orbit* (Uber).
 - Prophet's documentation on seasonality, holidays and regressors; *NeuralProphet*.
-- *Nixtlaverse*, *Chronos* (Amazon) and its quickstart notebook, *pytorch-forecasting*, *AutoTS*, *Kats* (Meta), *modeltime* and *timetk* (R).
+- *Nixtlaverse*, *Chronos* (Amazon) and its quickstart notebook, *TimesFM* (Google), *pytorch-forecasting*, *AutoTS*, *Kats* (Meta), *modeltime* and *timetk* (R).
 - `ruptures` for change points, `stumpy` for matrix-profile pattern search, and `aeon` for time-series machine learning.
 
 Full links are in Appendix \@ref(resources).
