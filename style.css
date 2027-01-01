@@ -1223,6 +1223,9 @@ footer {
     --brand-soft: #16222f;
 }
 
+/* Default link color, readable in light and dark mode. :where() lets any other link style win */
+:where(a) { color: var(--brand); text-underline-offset: 3px; }
+
 /* Wider layout on pages with card grids; posts and About keep a reading width */
 .wide .container { max-width: 1080px; }
 .section-note, .hero-text p { max-width: 62ch; }
