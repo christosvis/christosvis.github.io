@@ -1266,8 +1266,11 @@ main section > h2::after { content: ""; display: block; width: 40px; height: 3px
 .book-cover span { font-size: 0.7rem; opacity: .8; color: #fff; }
 
 /* Logos */
-.clients-grid img { filter: grayscale(1); opacity: .65; transition: opacity .2s, filter .2s; }
-.clients-grid img:hover { filter: none; opacity: 1; }
+/* One-color logos, so they read the same in light and dark mode */
+.clients-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 3rem; }
+.clients-grid img { filter: brightness(0); opacity: .6; transition: opacity .2s; }
+[data-theme="dark"] .clients-grid img { filter: brightness(0) invert(1); opacity: .7; }
+.clients-grid img:hover, [data-theme="dark"] .clients-grid img:hover { opacity: 1; }
 
 /* Article cards */
 .wide .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
